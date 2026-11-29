@@ -360,6 +360,8 @@ html.motion :is(.form-msg,#bedankt):not([hidden]){animation:entrance-in var(--mo
 .site-footer a:hover,.linkbtn:hover{color:var(--lila)}
 .linkbtn{background:none;border:0;padding:0;font:inherit;cursor:pointer;text-align:left}
 .site-footer__bottom{border-top:1px solid rgba(246,246,240,.18);padding-top:24px;padding-bottom:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:16px;color:var(--lila)}
+.site-footer__bottom a{color:inherit}
+.site-footer__bottom a:hover{color:var(--cream)}
 
 /* ---------- WhatsApp-knop ---------- */
 .wa{position:fixed;right:20px;bottom:20px;z-index:30;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:999px;background:var(--aubergine);color:var(--cream);text-decoration:none;font-family:var(--sans);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 8px 24px rgba(45,51,31,.16);transition:transform .32s var(--ease)}

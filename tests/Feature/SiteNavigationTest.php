@@ -275,6 +275,17 @@ test('the footer shows the chamber of commerce number once it is filled in', fun
     expect($document->querySelector('.site-footer__bottom')?->textContent)->toContain('KvK 12345678');
 });
 
+test('the footer ends with a link to Made for you, the maker of the site', function () {
+    $this->seed(HomepaginaSeeder::class);
+
+    $document = documentVoor('/');
+    $credit = $document->querySelector('.site-footer__bottom')?->lastElementChild;
+
+    expect($credit?->tagName)->toBe('A')
+        ->and($credit->getAttribute('href'))->toBe('https://made-foryou.nl')
+        ->and(trim($credit->textContent))->toBe('Made for you');
+});
+
 test('the footer shows the current year', function () {
     $this->travelTo(now()->setDate(2031, 6, 1));
     $this->seed(HomepaginaSeeder::class);

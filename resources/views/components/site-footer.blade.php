@@ -26,9 +26,7 @@
         </div>
     </div>
     <div class="wrap site-footer__bottom">
-        <span>© {{ now()->year }} vertrouwdag</span>
-        @if (filled(config('vertrouwdag.kvk')))
-            <span>KvK {{ config('vertrouwdag.kvk') }}</span>
-        @endif
+        <span>© {{ now()->year }} vertrouwdag @if (filled(config('vertrouwdag.kvk'))) · KvK {{ config('vertrouwdag.kvk') }} @endif</span>
+        <a href="{{ config('vertrouwdag.credit.url') }}" target="_blank" rel="noopener">{{ config('vertrouwdag.credit.label') }}</a>
     </div>
 </footer>
