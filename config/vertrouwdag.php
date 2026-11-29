@@ -77,15 +77,17 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Google Analytics 4
+    | Google Tag Manager
     |--------------------------------------------------------------------------
     |
-    | Het meet-ID (G-XXXXXXX) verschilt per omgeving. Leeg betekent dat er
-    | geen Analytics laadt, ook niet na toestemming.
+    | The container (GTM-XXXXXXX) that loads Google Analytics and any later
+    | tags. It loads only after consent for statistics. The id comes from
+    | .env until Made CMS has a setting for it. Empty means no Tag Manager
+    | loads at all, not even after consent.
     |
     */
 
-    'ga_id' => env('VERTROUWDAG_GA_ID'),
+    'gtm_id' => env('VERTROUWDAG_GTM_ID'),
 
     /*
     |--------------------------------------------------------------------------

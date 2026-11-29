@@ -8,11 +8,14 @@
     en zet data-src om in src. Zo vraagt geen browser iets op bij Google
     zonder toestemming.
 
-    Google Analytics 4 staat alleen in de pagina als vertrouwdag.ga_id
-    gevuld is. Wat er gemeten wordt, regelt #26.
+    Google Tag Manager only appears in the page when vertrouwdag.gtm_id is
+    filled. It waits for consent for statistics and comes after the consent
+    update, so the container starts with analytics_storage already granted.
+    Which tags it fires, Google Analytics among them, is set in the container
+    itself (#26).
 --}}
 @php
-    $gaId = config('vertrouwdag.ga_id');
+    $gtmId = config('vertrouwdag.gtm_id');
 @endphp
 <script>
     window.dataLayer = window.dataLayer || [];
@@ -21,7 +24,7 @@
 </script>
 <script type="text/plain" data-toestemming="statistieken">gtag('consent', 'update', { analytics_storage: 'granted' });</script>
 <script type="text/plain" data-toestemming="marketing">gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' });</script>
-@if (filled($gaId))
-    <script type="text/plain" data-toestemming="statistieken" data-src="https://www.googletagmanager.com/gtag/js?id={{ urlencode($gaId) }}" async></script>
-    <script type="text/plain" data-toestemming="statistieken">gtag('js', new Date()); gtag('config', @js($gaId));</script>
+@if (filled($gtmId))
+    <script type="text/plain" data-toestemming="statistieken" data-src="https://www.googletagmanager.com/gtm.js?id={{ urlencode($gtmId) }}" async></script>
+    <script type="text/plain" data-toestemming="statistieken">gtag('js', new Date());</script>
 @endif
