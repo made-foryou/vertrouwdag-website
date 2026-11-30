@@ -34,6 +34,6 @@
         <figcaption {{ $naam->attributes }}>{{ $naam }}</figcaption>
     @endif
     @if ($zegel)
-        <x-brand-image name="monogram-groen" sizes="(max-width:720px) 58px, 76px" class="review__seal" alt="" />
+        <x-monogram sizes="(max-width:720px) 58px, 76px" class="review__seal" />
     @endif
 </figure>

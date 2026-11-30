@@ -67,7 +67,7 @@ final class Diensten extends StripType
                     ->hint('Korte regel boven de titel.'),
                 Text::make('titel')->required(),
                 LongText::make('omschrijving')->required(),
-                Velden::foto('foto', 'Liggend, 4 bij 3: het mapje snijdt hem bij. Sfeer, dus zonder alt-tekst op de site.'),
+                Velden::foto('foto', 'Liggend, 4 bij 3: het mapje snijdt hem bij. Sfeer: Google leest de alt-tekst van het bestand, schermlezers slaan de foto over.'),
             ])
                 ->min(1)
                 ->max(3)

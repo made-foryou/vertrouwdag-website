@@ -3,8 +3,8 @@
     met vinkjes en rechts het aanmeldformulier, zonder trouwdatum.
 
     Velden: label, kop (Kop met nadruk), tekst en foto (op de polaroid). De
-    visual is decoratie voor schermlezers (aria-hidden), dus de foto heeft
-    een lege alt. Zonder foto staat de foto uit het ontwerp (<x-foto>);
+    visual is decoratie voor schermlezers (aria-hidden), dus de foto is
+    decoratief. Zonder foto staat de foto uit het ontwerp (<x-foto>);
     het bijschrift en het papiertje liggen vast.
 --}}
 <section id="checklist" data-cms-strip="{{ $strip->id }}">
@@ -12,7 +12,7 @@
         <div class="checklist" data-reveal>
             <div class="checklist__media" aria-hidden="true">
                 <div class="polaroid polaroid--wide tilt" style="left:6%;top:0;width:70%;padding:10px 10px 40px;transform:rotate(-6deg);z-index:1">
-                    <x-foto :foto="$strip->foto" terugval="resources/images/hand-in-hand.jpg" :breedte="1100" :hoogte="733" decoratief sizes="245px" veld="foto" loading="lazy" />
+                    <x-foto :foto="$strip->foto" terugval="resources/images/hand-in-hand.jpg" :alt="__('images.design.hand-in-hand')" :breedte="1100" :hoogte="733" decoratief sizes="245px" veld="foto" loading="lazy" />
                     <span style="font-size:18px">12 maanden te gaan</span>
                 </div>
                 <div class="paper">

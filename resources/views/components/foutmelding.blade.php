@@ -22,7 +22,7 @@
             <h1 class="h1"><x-made-cms::emphasis :text="$kop" /></h1>
             <p style="font-size:20px;max-width:calc(40 * var(--ch))">{{ $slot }}</p>
             <div class="row" style="justify-content:center">{{ $knoppen }}</div>
-            <x-brand-image name="monogram-groen" sizes="(max-width:720px) 58px, 76px" class="review__seal" alt="" />
+            <x-monogram sizes="(max-width:720px) 58px, 76px" class="review__seal" />
         </div>
     </div>
 </section>

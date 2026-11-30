@@ -18,14 +18,14 @@
     <div class="hero__collage" data-entrance>
         <div class="arch" style="{{ $boog['stijl'] }}"><x-foto :foto="$strip->foto_boog" :terugval="$boog['terugval']" :alt="$boog['alt']" :breedte="1100" :hoogte="$boog['hoogte']" :positie="$boog['positie']" :sizes="$boog['sizes']" veld="foto_boog" fetchpriority="high" /></div>
         @if ($zegel !== null && $zegel['voorPolaroid'])
-            <div class="stamp tilt" style="{{ $zegel['stijl'] }}"><x-brand-image name="monogram-groen" :sizes="$zegel['sizes']" alt="" :style="$zegel['beeldStijl']" /></div>
+            <div class="stamp tilt" style="{{ $zegel['stijl'] }}"><x-monogram :sizes="$zegel['sizes']" :style="$zegel['beeldStijl']" /></div>
         @endif
         <div class="polaroid tilt" style="{{ $polaroid['stijl'] }}">
             <x-foto :foto="$strip->foto_polaroid" :terugval="$polaroid['terugval']" :alt="$polaroid['alt']" :breedte="1100" :hoogte="$polaroid['hoogte']" :sizes="$polaroid['sizes']" veld="foto_polaroid" />
             <span @if ($polaroid['bijschriftStijl']) style="{{ $polaroid['bijschriftStijl'] }}" @endif data-cms-field="bijschrift">{{ $strip->bijschrift }}</span>
         </div>
         @if ($zegel !== null && ! $zegel['voorPolaroid'])
-            <div class="stamp tilt" style="{{ $zegel['stijl'] }}"><x-brand-image name="monogram-groen" :sizes="$zegel['sizes']" alt="" :style="$zegel['beeldStijl']" /></div>
+            <div class="stamp tilt" style="{{ $zegel['stijl'] }}"><x-monogram :sizes="$zegel['sizes']" :style="$zegel['beeldStijl']" /></div>
         @endif
         @if ($sticker !== null)
             <div class="sticker" style="{{ $sticker }}" data-cms-field="sticker"><x-regels :tekst="$strip->sticker" /></div>

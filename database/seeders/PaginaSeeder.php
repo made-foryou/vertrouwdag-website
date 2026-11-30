@@ -210,9 +210,8 @@ abstract class PaginaSeeder extends Seeder
 
     /**
      * Een foto uit het ontwerp in de Media-bibliotheek, met de alt-tekst
-     * uit #12. Een foto die op de site decoratie is (een dienst, de
-     * checklist), krijgt daar een lege alt, maar heeft er in de bibliotheek
-     * wel een, voor een plek waar hij wel iets zegt.
+     * uit #12. Ook een foto die op de site decoratie is (een dienst, de
+     * checklist), toont die alt-tekst; schermlezers slaan hem daar over.
      */
     private function ontwerpfoto(string $bestand): int
     {

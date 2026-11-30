@@ -45,7 +45,7 @@ final class ChecklistAanmelding extends StripType
                 ->default('Wat regel je *wanneer?*'),
             LongText::make('tekst')
                 ->default('De checklist die ik zelf gebruik, van twaalf maanden ervoor tot de week zelf.'),
-            Velden::foto('foto', 'Liggend, 4 bij 3: de polaroid snijdt hem bij. Decoratie, dus zonder alt-tekst op de site.')
+            Velden::foto('foto', 'Liggend, 4 bij 3: de polaroid snijdt hem bij. Decoratie: Google leest de alt-tekst van het bestand, schermlezers slaan de foto over.')
                 ->label('Foto op de polaroid'),
         ];
     }

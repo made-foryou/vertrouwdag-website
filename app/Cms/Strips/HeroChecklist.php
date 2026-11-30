@@ -46,7 +46,7 @@ final class HeroChecklist extends StripType
                 ->default('Wat regel je *wanneer?*'),
             LongText::make('tekst')
                 ->default('De checklist die ik zelf gebruik. Maand voor maand, in de juiste volgorde, met ruimte voor jullie eigen notities.'),
-            Velden::foto('foto', 'Vierkant: de polaroid snijdt hem bij. Decoratie, dus zonder alt-tekst op de site.')
+            Velden::foto('foto', 'Vierkant: de polaroid snijdt hem bij. Decoratie: Google leest de alt-tekst van het bestand, schermlezers slaan de foto over.')
                 ->label('Foto op de polaroid'),
         ];
     }
