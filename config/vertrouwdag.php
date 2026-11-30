@@ -185,6 +185,7 @@ return [
             '/diensten' => 'Diensten',
             '/werkwijze' => 'Werkwijze',
             '/over-mij' => 'Over mij',
+            '/leveranciers' => 'Leveranciers',
             '/blog' => 'Blog',
             '/veelgestelde-vragen' => 'Veelgestelde vragen',
             '/checklist' => 'Gratis checklist',
