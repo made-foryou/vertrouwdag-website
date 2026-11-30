@@ -44,8 +44,7 @@ enum Dienst: string
     /**
      * Het pad van de foto uit het ontwerp voor Vite::asset(), de terugval
      * van <x-foto>. De foto is sfeer: de tekst ernaast zegt al wat de
-     * dienst is, dus de foto krijgt overal een lege alt (besluit Menno,
-     * 2026-11-10, zie #12).
+     * dienst is, dus <x-foto> verbergt hem voor schermlezers (decoratief).
      */
     public function foto(): string
     {
@@ -53,6 +52,19 @@ enum Dienst: string
             self::Dag => 'resources/images/schoenen-boeket.jpg',
             self::Partial => 'resources/images/hand-in-hand-paar.jpg',
             self::Full => 'resources/images/sleep-jurk.jpg',
+        };
+    }
+
+    /**
+     * The alt text of the photo of the design. Screen readers skip the photo,
+     * but search engines and SEO audits read its alt text.
+     */
+    public function fotoAlt(): string
+    {
+        return match ($this) {
+            self::Dag => __('images.design.schoenen-boeket'),
+            self::Partial => __('images.design.hand-in-hand-paar'),
+            self::Full => __('images.design.sleep-jurk'),
         };
     }
 }

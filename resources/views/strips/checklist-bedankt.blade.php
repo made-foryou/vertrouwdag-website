@@ -20,7 +20,7 @@
                 <p style="font-size:22px;font-style:italic;color:var(--aubergine)" data-cms-field="vraag">{{ $strip->vraag }}</p>
             @endif
             <div class="row" style="justify-content:center"><x-knop :href="url(config('vertrouwdag.cta.pad'))">{{ config('vertrouwdag.cta.label') }}</x-knop></div>
-            <x-brand-image name="monogram-groen" sizes="(max-width:720px) 58px, 76px" class="review__seal" alt="" />
+            <x-monogram sizes="(max-width:720px) 58px, 76px" class="review__seal" />
         </div>
     </div>
 </section>

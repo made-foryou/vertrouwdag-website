@@ -17,9 +17,11 @@
     lijst met foto's snijdt bij met object-fit:cover, dus het focuspunt
     bepaalt wat in beeld blijft.
 
-    decoratief: de foto zegt niets wat de tekst ernaast niet al zegt, of
-    staat in een visual met aria-hidden. Hij krijgt altijd een lege alt,
-    ook als het bestand er een heeft (besluit Menno, 2026-11-10, zie #12).
+    decoratief: the photo says nothing the text next to it does not say
+    already, or it sits in a visual with aria-hidden. It keeps its alt text,
+    because SEO audits such as SE Ranking count an empty alt as missing, and
+    gets aria-hidden, so screen readers still skip it. This replaces the
+    empty alt of #12 (Menno, 2026-11-30).
 
     sizes: hoe breed de foto op de pagina staat, per schermbreedte (#39).
     Een foto uit het CMS heeft smallere formaten (srcset), en met sizes
@@ -64,4 +66,4 @@
         $positie === null ? null : "object-position:{$positie}",
     ]));
 @endphp
-<img src="{{ $uitCms ? $foto['url'] : Vite::asset($terugval) }}" alt="{{ $decoratief ? '' : ($uitCms ? $foto['alt'] : $alt) }}" width="{{ $uitCms ? ($foto['width'] ?? $breedte) : $breedte }}" height="{{ $uitCms ? ($foto['height'] ?? $hoogte) : $hoogte }}" @if ($srcset !== null) srcset="{{ $srcset }}" sizes="{{ $sizes }}" @endif @if ($stijl !== '') style="{{ $stijl }}" @endif {{ $attributes->except('style') }} @if ($decodeerApart) decoding="async" @endif data-cms-field="{{ $veld }}" data-foto>
+<img src="{{ $uitCms ? $foto['url'] : Vite::asset($terugval) }}" alt="{{ $uitCms ? $foto['alt'] : $alt }}" @if ($decoratief) aria-hidden="true" @endif width="{{ $uitCms ? ($foto['width'] ?? $breedte) : $breedte }}" height="{{ $uitCms ? ($foto['height'] ?? $hoogte) : $hoogte }}" @if ($srcset !== null) srcset="{{ $srcset }}" sizes="{{ $sizes }}" @endif @if ($stijl !== '') style="{{ $stijl }}" @endif {{ $attributes->except('style') }} @if ($decodeerApart) decoding="async" @endif data-cms-field="{{ $veld }}" data-foto>

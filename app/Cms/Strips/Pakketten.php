@@ -80,7 +80,7 @@ final class Pakketten extends StripType
                 LongText::make('kenmerken')
                     ->label('Wat erin zit')
                     ->hint('Eén punt per regel.'),
-                Velden::foto('foto', 'Vierkant op de polaroid, liggend op het mapje op mobiel. Sfeer, dus zonder alt-tekst op de site.'),
+                Velden::foto('foto', 'Vierkant op de polaroid, liggend op het mapje op mobiel. Sfeer: Google leest de alt-tekst van het bestand, schermlezers slaan de foto over.'),
                 Text::make('bijschrift')
                     ->label('Bijschrift bij de polaroid'),
                 Text::make('prijs')

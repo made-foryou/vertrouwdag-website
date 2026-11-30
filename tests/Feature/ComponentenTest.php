@@ -36,7 +36,8 @@ describe('foto', function () {
             ->and($img?->getAttribute('height'))->toBe('1280')
             ->and($img?->getAttribute('style'))->toBe('object-position:25% 80%')
             ->and($img?->getAttribute('data-cms-field'))->toBe('foto_boog')
-            ->and($img?->getAttribute('loading'))->toBe('lazy');
+            ->and($img?->getAttribute('loading'))->toBe('lazy')
+            ->and($img?->hasAttribute('aria-hidden'))->toBeFalse();
     });
 
     test('without a photo from the cms it shows the photo of the design with its own alt text, size and position', function () {
@@ -67,13 +68,15 @@ describe('foto', function () {
         expect($document->querySelector('img')?->getAttribute('style'))->toBe('transform:rotate(-4deg);object-position:25% 80%');
     });
 
-    test('a decorative photo has an empty alt text, also when its file has one', function (?array $foto) {
+    test('a decorative photo keeps its alt text for search engines, but screen readers skip it', function (?array $foto, string $alt) {
         $document = renderComponent('<x-foto :foto="$foto" terugval="resources/images/hand-in-hand.jpg" alt="Bruidspaar hand in hand" :breedte="1100" :hoogte="733" decoratief sizes="100vw" veld="foto" />', ['foto' => $foto]);
+        $img = $document->querySelector('img');
 
-        expect($document->querySelector('img')?->getAttribute('alt'))->toBe('');
+        expect($img?->getAttribute('alt'))->toBe($alt)
+            ->and($img?->getAttribute('aria-hidden'))->toBe('true');
     })->with([
-        'foto uit het cms' => [fotoUitCms()],
-        'foto uit het ontwerp' => [null],
+        'foto uit het cms' => [fotoUitCms(), 'Twee gouden trouwringen'],
+        'foto uit het ontwerp' => [null, 'Bruidspaar hand in hand'],
     ]);
 
     test('a photo from the cms with narrower sizes lets the browser choose one by the width it shows the photo at', function () {
@@ -230,7 +233,7 @@ describe('dienstkaart', function () {
         $foto = $document->querySelector('a.folder .folder__peek > img[data-cms-field="foto"]');
 
         expect($foto?->getAttribute('src'))->toBe('/storage/media/ringen.webp')
-            ->and($foto?->getAttribute('alt'))->toBe('');
+            ->and($foto?->getAttribute('aria-hidden'))->toBe('true');
     });
 
     test('a service card without a photo from the cms shows the photo of its service from the design', function (string $dienst, string $foto) {
@@ -355,7 +358,7 @@ describe('review', function () {
         expect($review?->getAttribute('class'))->toBe('review review--groot')
             ->and($review?->getAttribute('style'))->toBe('transform:rotate(-1.5deg)')
             ->and($review?->querySelector('p.eb')?->textContent)->toBe('Kiezen voor wat mijn hart al lang zei')
-            ->and($review?->querySelector('img.review__seal')?->getAttribute('alt'))->toBe('')
+            ->and($review?->querySelector('img.review__seal')?->getAttribute('aria-hidden'))->toBe('true')
             ->and($review?->querySelector('figcaption'))->toBeNull();
     });
 
@@ -412,6 +415,22 @@ describe('brand-image', function () {
             ->and($img?->getAttribute('height'))->toBe('161')
             ->and($img?->getAttribute('alt'))->toBe('vertrouwdag')
             ->and($img?->getAttribute('class'))->toBe('logo');
+    });
+});
+
+describe('monogram', function () {
+    test('the monogram is decoration: it has an alt text for search engines, but screen readers skip it', function () {
+        metGebouwdeFotos();
+
+        $document = renderComponent('<x-monogram sizes="60px" class="review__seal" style="width:60px" />');
+        $img = $document->querySelector('img');
+
+        expect($img?->getAttribute('src'))->toMatch('#/build/assets/monogram-groen-240-[\w-]+\.webp$#')
+            ->and($img?->getAttribute('sizes'))->toBe('60px')
+            ->and($img?->getAttribute('alt'))->toBe('Monogram van vertrouwdag')
+            ->and($img?->getAttribute('aria-hidden'))->toBe('true')
+            ->and($img?->getAttribute('class'))->toBe('review__seal')
+            ->and($img?->getAttribute('style'))->toContain('width:60px');
     });
 });
 

@@ -331,15 +331,31 @@ test('every photo field lets the browser choose a narrower size of its photo, by
     }
 })->with('striptypes met fotos');
 
-test('a decorative photo has an empty alt text, also when its file has one', function (string $striptype) {
+test('a decorative photo shows the alt text of its file, but screen readers skip it', function (string $striptype) {
     $foto = Media::factory()->withAlt('Twee gouden trouwringen')->create();
 
-    $fotos = fotosMetGekozenFoto(new $striptype, $foto);
+    $fotos = array_merge(...array_values(fotosMetGekozenFoto(new $striptype, $foto)));
 
-    $alts = array_map(fn (Element $foto): string => $foto->getAttribute('alt'), array_merge(...array_values($fotos)));
+    expect($fotos)->not->toBeEmpty()
+        ->and(array_map(fn (Element $foto): string => $foto->getAttribute('alt'), $fotos))->each->toBe('Twee gouden trouwringen')
+        ->and(array_map(fn (Element $foto): ?string => $foto->getAttribute('aria-hidden'), $fotos))->each->toBe('true');
+})->with('striptypes met decoratieve fotos');
 
-    expect($alts)->not->toBeEmpty()->each->toBe('');
-})->with([
+test('a decorative photo of the design has an alt text too, for as long as no photo is chosen', function (string $striptype) {
+    $type = new $striptype;
+    $id = (string) Str::uuid();
+    Page::factory()->published()->at('/strook')->withStrips([['id' => $id, 'type' => $type->key(), 'visible' => true, 'values' => $type->normalize($type->defaults())]])->create();
+
+    $alts = attributenVan(documentVoor('/strook')->querySelectorAll("main [data-cms-strip=\"{$id}\"] img[data-foto]"), 'alt');
+
+    expect($alts)->not->toBeEmpty()
+        ->and(array_filter($alts, fn (?string $alt): bool => blank($alt)))->toBe([]);
+})->with('striptypes met decoratieve fotos');
+
+/**
+ * The strip types whose photo is decoration: the text next to it already says what the photo shows.
+ */
+dataset('striptypes met decoratieve fotos', [
     'diensten' => Diensten::class,
     'pakketten' => Pakketten::class,
     'hero-checklist' => HeroChecklist::class,

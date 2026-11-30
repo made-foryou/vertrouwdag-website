@@ -4,8 +4,8 @@
     het aanmeldformulier met trouwdatum.
 
     Velden: label, kop (Kop met nadruk), tekst en foto (op de polaroid). De
-    visual is decoratie voor schermlezers (aria-hidden), dus de foto heeft
-    een lege alt. Zonder foto staat de foto uit het ontwerp (<x-foto>);
+    visual is decoratie voor schermlezers (aria-hidden), dus de foto is
+    decoratief. Zonder foto staat de foto uit het ontwerp (<x-foto>);
     het bijschrift en het papiertje liggen vast. Na het versturen toont
     het formulier de strook checklist-bedankt (#bedankt).
 --}}
@@ -13,7 +13,7 @@
     <div class="wrap hero" style="gap:64px;padding-bottom:var(--sec)">
         <div class="hero__media cl-media" data-entrance aria-hidden="true">
             <div class="polaroid tilt" style="left:6%;top:4%;width:58%;padding:10px 10px 42px;transform:rotate(-7deg);z-index:1">
-                <x-foto :foto="$strip->foto" terugval="resources/images/ringen-pioenen.jpg" :breedte="1100" :hoogte="733" decoratief sizes="(max-width:480px) 45vw, (max-width:720px) 216px, (max-width:1070px) 302px, 270px" veld="foto" fetchpriority="high" />
+                <x-foto :foto="$strip->foto" terugval="resources/images/ringen-pioenen.jpg" :alt="__('images.design.ringen-pioenen')" :breedte="1100" :hoogte="733" decoratief sizes="(max-width:480px) 45vw, (max-width:720px) 216px, (max-width:1070px) 302px, 270px" veld="foto" fetchpriority="high" />
                 <span style="font-size:19px">nog 12 maanden</span>
             </div>
             <div class="cl-paper">
