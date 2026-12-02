@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use App\Cms\StripCategory;
+
 return [
 
     /*
@@ -138,11 +140,16 @@ return [
     | type that extends StripType. The catalogue finds every class in path and
     | its sub-folders; namespace is the namespace that path maps to (PSR-4).
     |
+    | A type may name its category(); the catalogue shows the categories in
+    | the order of categories. The site keeps them in App\Cms\StripCategory,
+    | whose cases are that order.
+    |
     */
 
     'strips' => [
         'path' => app_path('Cms/Strips'),
         'namespace' => 'App\\Cms\\Strips',
+        'categories' => StripCategory::names(),
     ],
 
     /*

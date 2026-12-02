@@ -2,6 +2,8 @@
 
 namespace App\Cms\Strips;
 
+use App\Cms\HasCataloguePreview;
+use App\Cms\StripCategory;
 use Made\CmsPackage\Content\Strips\Fields\Image;
 use Made\CmsPackage\Content\Strips\Fields\Items;
 use Made\CmsPackage\Content\Strips\Fields\Text;
@@ -18,6 +20,8 @@ use Made\CmsPackage\Content\Strips\StripType;
  */
 final class ArtikelFotos extends StripType
 {
+    use HasCataloguePreview;
+
     public function key(): string
     {
         return 'artikel-fotos';
@@ -31,6 +35,11 @@ final class ArtikelFotos extends StripType
     public function description(): string
     {
         return 'Een paar polaroids naast elkaar in de tekst van een blog, met een bijschrift.';
+    }
+
+    public function category(): string
+    {
+        return StripCategory::Blog->value;
     }
 
     public function fields(): array

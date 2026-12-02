@@ -2,6 +2,8 @@
 
 namespace App\Cms\Strips;
 
+use App\Cms\HasCataloguePreview;
+use App\Cms\StripCategory;
 use App\Cms\Velden;
 use Made\CmsPackage\Content\Strips\Fields\Choice;
 use Made\CmsPackage\Content\Strips\Fields\LongText;
@@ -20,6 +22,8 @@ use Made\CmsPackage\Content\Strips\StripType;
  */
 final class HeroBlog extends StripType
 {
+    use HasCataloguePreview;
+
     public function key(): string
     {
         return 'hero-blog';
@@ -33,6 +37,11 @@ final class HeroBlog extends StripType
     public function description(): string
     {
         return 'Opening met kop, tekst en de onderwerpen: als links naar het archief, of als filter in het archief.';
+    }
+
+    public function category(): string
+    {
+        return StripCategory::Opening->value;
     }
 
     public function fields(): array

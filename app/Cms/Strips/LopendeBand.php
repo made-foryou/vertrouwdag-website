@@ -2,6 +2,8 @@
 
 namespace App\Cms\Strips;
 
+use App\Cms\HasCataloguePreview;
+use App\Cms\StripCategory;
 use Made\CmsPackage\Content\Strips\Fields\Items;
 use Made\CmsPackage\Content\Strips\Fields\Text;
 use Made\CmsPackage\Content\Strips\StripType;
@@ -17,6 +19,8 @@ use Made\CmsPackage\Content\Strips\StripType;
  */
 final class LopendeBand extends StripType
 {
+    use HasCataloguePreview;
+
     public function key(): string
     {
         return 'lopende-band';
@@ -30,6 +34,11 @@ final class LopendeBand extends StripType
     public function description(): string
     {
         return 'Korte teksten die met hartjes ertussen voorbij schuiven.';
+    }
+
+    public function category(): string
+    {
+        return StripCategory::TextAndPhotos->value;
     }
 
     public function fields(): array

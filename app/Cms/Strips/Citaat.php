@@ -2,6 +2,8 @@
 
 namespace App\Cms\Strips;
 
+use App\Cms\HasCataloguePreview;
+use App\Cms\StripCategory;
 use Made\CmsPackage\Content\Strips\Fields\Choice;
 use Made\CmsPackage\Content\Strips\Fields\LongText;
 use Made\CmsPackage\Content\Strips\Fields\Text;
@@ -21,6 +23,8 @@ use Made\CmsPackage\Content\Strips\StripType;
  */
 final class Citaat extends StripType
 {
+    use HasCataloguePreview;
+
     public function key(): string
     {
         return 'citaat';
@@ -34,6 +38,11 @@ final class Citaat extends StripType
     public function description(): string
     {
         return 'Eén groot citaat op papier: met het monogram, of in een artikel.';
+    }
+
+    public function category(): string
+    {
+        return StripCategory::Testimonials->value;
     }
 
     public function fields(): array

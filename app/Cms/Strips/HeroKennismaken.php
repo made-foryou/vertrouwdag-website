@@ -2,6 +2,8 @@
 
 namespace App\Cms\Strips;
 
+use App\Cms\HasCataloguePreview;
+use App\Cms\StripCategory;
 use App\Cms\Velden;
 use Made\CmsPackage\Content\Strips\Fields\Items;
 use Made\CmsPackage\Content\Strips\Fields\LongText;
@@ -20,6 +22,8 @@ use Made\CmsPackage\Content\Strips\StripType;
  */
 final class HeroKennismaken extends StripType
 {
+    use HasCataloguePreview;
+
     public function key(): string
     {
         return 'hero-kennismaken';
@@ -33,6 +37,11 @@ final class HeroKennismaken extends StripType
     public function description(): string
     {
         return 'Uitnodiging met de stappen van het gesprek en de Calendly-agenda.';
+    }
+
+    public function category(): string
+    {
+        return StripCategory::Opening->value;
     }
 
     public function fields(): array

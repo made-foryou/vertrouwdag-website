@@ -2,6 +2,8 @@
 
 namespace App\Cms\Strips;
 
+use App\Cms\HasCataloguePreview;
+use App\Cms\StripCategory;
 use App\Cms\Velden;
 use Made\CmsPackage\Content\Strips\Fields\LongText;
 use Made\CmsPackage\Content\Strips\Fields\RichText;
@@ -18,6 +20,8 @@ use Made\CmsPackage\Content\Strips\StripType;
  */
 final class ArtikelTekst extends StripType
 {
+    use HasCataloguePreview;
+
     public function key(): string
     {
         return 'artikel-tekst';
@@ -31,6 +35,11 @@ final class ArtikelTekst extends StripType
     public function description(): string
     {
         return 'Een stuk tekst van een blog, met een tussenkop als je wilt. Begin voor elke tussenkop een nieuwe strook.';
+    }
+
+    public function category(): string
+    {
+        return StripCategory::Blog->value;
     }
 
     public function fields(): array

@@ -2,6 +2,8 @@
 
 namespace App\Cms\Strips;
 
+use App\Cms\HasCataloguePreview;
+use App\Cms\StripCategory;
 use Made\CmsPackage\Content\Strips\Fields\Choice;
 use Made\CmsPackage\Content\Strips\Fields\Items;
 use Made\CmsPackage\Content\Strips\Fields\LongText;
@@ -23,6 +25,8 @@ use Made\CmsPackage\Content\Strips\StripType;
  */
 final class Tijdlijn extends StripType
 {
+    use HasCataloguePreview;
+
     public function key(): string
     {
         return 'tijdlijn';
@@ -36,6 +40,11 @@ final class Tijdlijn extends StripType
     public function description(): string
     {
         return 'Genummerde fases met een periode, titel en tekst, om en om links en rechts.';
+    }
+
+    public function category(): string
+    {
+        return StripCategory::Services->value;
     }
 
     public function fields(): array

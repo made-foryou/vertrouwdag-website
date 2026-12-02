@@ -2,6 +2,8 @@
 
 namespace App\Cms\Strips;
 
+use App\Cms\HasCataloguePreview;
+use App\Cms\StripCategory;
 use App\Cms\Velden;
 use Made\CmsPackage\Content\Strips\Fields\Button;
 use Made\CmsPackage\Content\Strips\Fields\Items;
@@ -19,6 +21,8 @@ use Made\CmsPackage\Content\Strips\StripType;
  */
 final class Stappen extends StripType
 {
+    use HasCataloguePreview;
+
     public function key(): string
     {
         return 'stappen';
@@ -32,6 +36,11 @@ final class Stappen extends StripType
     public function description(): string
     {
         return 'De werkwijze in genummerde stappen, met een knop.';
+    }
+
+    public function category(): string
+    {
+        return StripCategory::Services->value;
     }
 
     public function fields(): array

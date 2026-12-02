@@ -2,6 +2,8 @@
 
 namespace App\Cms\Strips;
 
+use App\Cms\HasCataloguePreview;
+use App\Cms\StripCategory;
 use App\Cms\Velden;
 use Made\CmsPackage\Content\Strips\Fields\Button;
 use Made\CmsPackage\Content\Strips\Fields\Choice;
@@ -32,6 +34,8 @@ use Made\CmsPackage\Content\Strips\StripType;
  */
 final class Hero extends StripType
 {
+    use HasCataloguePreview;
+
     public function key(): string
     {
         return 'hero';
@@ -45,6 +49,11 @@ final class Hero extends StripType
     public function description(): string
     {
         return 'Grote opening met kop, tekst, knoppen en twee foto\'s: een boog en een polaroid.';
+    }
+
+    public function category(): string
+    {
+        return StripCategory::Opening->value;
     }
 
     public function fields(): array

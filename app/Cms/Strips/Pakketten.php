@@ -2,6 +2,8 @@
 
 namespace App\Cms\Strips;
 
+use App\Cms\HasCataloguePreview;
+use App\Cms\StripCategory;
 use App\Cms\Velden;
 use App\Support\Dienst;
 use Made\CmsPackage\Content\Strips\Fields\Choice;
@@ -33,6 +35,8 @@ use Made\CmsPackage\Content\Strips\StripType;
  */
 final class Pakketten extends StripType
 {
+    use HasCataloguePreview;
+
     public function key(): string
     {
         return 'pakketten';
@@ -46,6 +50,11 @@ final class Pakketten extends StripType
     public function description(): string
     {
         return 'De drie diensten als mappen met tabjes, met wat erin zit en de prijs. De prijzen gelden voor de hele site.';
+    }
+
+    public function category(): string
+    {
+        return StripCategory::Services->value;
     }
 
     public function fields(): array

@@ -2,6 +2,8 @@
 
 namespace App\Cms\Strips;
 
+use App\Cms\HasCataloguePreview;
+use App\Cms\StripCategory;
 use App\Cms\Velden;
 use App\Support\Icoon;
 use Made\CmsPackage\Content\Strips\Fields\Choice;
@@ -28,6 +30,8 @@ use Made\CmsPackage\Content\Strips\StripType;
  */
 final class Herkenning extends StripType
 {
+    use HasCataloguePreview;
+
     public function key(): string
     {
         return 'herkenning';
@@ -41,6 +45,11 @@ final class Herkenning extends StripType
     public function description(): string
     {
         return 'Een kop met briefjes: herkenbare citaten, kwaliteiten of wie wat doet op de trouwdag.';
+    }
+
+    public function category(): string
+    {
+        return StripCategory::Testimonials->value;
     }
 
     public function fields(): array
