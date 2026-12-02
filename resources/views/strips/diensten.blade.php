@@ -36,7 +36,7 @@
         </div>
         <x-stapel-bolletjes :aantal="count($strip->diensten)" licht />
         @if ($strip->knop)
-            <div class="center" style="padding-top:8px"><x-knop :href="$strip->knop['url']" variant="secundair" data-cms-field="knop">{{ $strip->knop['text'] }}</x-knop></div>
+            <div class="center" style="padding-top:8px"><x-knop :link="$strip->knop['link']" variant="secundair" data-cms-field="knop">{{ $strip->knop['text'] }}</x-knop></div>
         @endif
     </div>
 </section>

@@ -111,6 +111,16 @@ function kop(string $tekst, string $niveau = 'h2'): array
 }
 
 /**
+ * A button as a Button field renders it: the text with its link.
+ *
+ * @return array{text: string, link: array{href: string, target: string|null, rel: string|null}}
+ */
+function button(string $text, string $href, ?string $target = null, ?string $rel = null): array
+{
+    return ['text' => $text, 'link' => ['href' => $href, 'target' => $target, 'rel' => $rel]];
+}
+
+/**
  * Haalt een pagina op en geeft het document terug, zodat de test met
  * CSS-selectors in de pagina kan zoeken.
  */

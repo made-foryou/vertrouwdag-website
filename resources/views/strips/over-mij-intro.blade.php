@@ -22,7 +22,7 @@
             <x-made-cms::heading :heading="$strip->kop" field="kop" emphasis class="h2" />
             <div style="display:contents" data-cms-field="tekst">{!! $strip->tekst !!}</div>
             @if ($strip->knop)
-                <div class="row" style="padding-top:6px"><x-knop :href="$strip->knop['url']" data-cms-field="knop">{{ $strip->knop['text'] }}</x-knop></div>
+                <div class="row" style="padding-top:6px"><x-knop :link="$strip->knop['link']" data-cms-field="knop">{{ $strip->knop['text'] }}</x-knop></div>
             @endif
         </div>
     </div>

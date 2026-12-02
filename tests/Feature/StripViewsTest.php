@@ -34,7 +34,7 @@ test('the first button of the hero is the one from the cms, and the button to th
         ->and(platteTekst($eersteKnop))->toBe($tekst)
         ->and($eersteKnop?->getAttribute('href'))->toBe($url);
 })->with([
-    'uit het cms' => [['text' => 'Bel me even', 'url' => '/contact'], 'Bel me even', '/contact'],
+    'uit het cms' => [button('Bel me even', '/contact'), 'Bel me even', '/contact'],
     'leeg' => [null, 'Plan een kennismaking', '/kennismaken'],
 ]);
 
@@ -43,8 +43,8 @@ test('the opening with photos puts each part of its variant in place', function 
         'variant' => $variant,
         'label' => 'Label',
         'kop' => kop('Kop', 'h1'),
-        'eerste_knop' => ['text' => 'Eerste', 'url' => '/eerste'],
-        'knop' => ['text' => 'Tweede', 'url' => '/tweede'],
+        'eerste_knop' => button('Eerste', '/eerste'),
+        'knop' => button('Tweede', '/tweede'),
         'bijschrift' => 'Bijschrift',
         'sticker' => 'Sticker',
     ]);
@@ -62,7 +62,7 @@ test('the opening with photos puts each part of its variant in place', function 
 ]);
 
 test('the opening with photos as Over mij has one button, the field knop', function () {
-    $document = renderStrip('hero', ['variant' => 'over-mij', 'kop' => kop('Kop', 'h1'), 'eerste_knop' => ['text' => 'Eerste', 'url' => '/eerste'], 'knop' => ['text' => 'Maak kennis', 'url' => '/kennismaken']]);
+    $document = renderStrip('hero', ['variant' => 'over-mij', 'kop' => kop('Kop', 'h1'), 'eerste_knop' => button('Eerste', '/eerste'), 'knop' => button('Maak kennis', '/kennismaken')]);
     $knoppen = $document->querySelectorAll('.hero__txt a.btn');
 
     expect($knoppen)->toHaveCount(1)

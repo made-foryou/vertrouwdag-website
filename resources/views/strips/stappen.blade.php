@@ -14,7 +14,7 @@
         <div class="werk-head" data-reveal="text">
             <div class="stack werk-head__txt"><p class="eb" data-cms-field="label">{{ $strip->label }}</p><x-made-cms::heading :heading="$strip->kop" field="kop" emphasis class="h2" /></div>
             @if ($strip->knop)
-                <x-knop :href="$strip->knop['url']" variant="secundair" data-cms-field="knop">{{ $strip->knop['text'] }}</x-knop>
+                <x-knop :link="$strip->knop['link']" variant="secundair" data-cms-field="knop">{{ $strip->knop['text'] }}</x-knop>
             @endif
         </div>
         <ol class="steps" data-reveal-group="steps" data-cms-items="stappen">
