@@ -2,6 +2,8 @@
 
 namespace App\Cms\Strips;
 
+use App\Cms\HasCataloguePreview;
+use App\Cms\StripCategory;
 use App\Cms\Velden;
 use Made\CmsPackage\Content\Strips\Fields\Choice;
 use Made\CmsPackage\Content\Strips\Fields\LongText;
@@ -24,6 +26,8 @@ use Made\CmsPackage\Content\Strips\StripType;
  */
 final class Cta extends StripType
 {
+    use HasCataloguePreview;
+
     public function key(): string
     {
         return 'cta';
@@ -37,6 +41,11 @@ final class Cta extends StripType
     public function description(): string
     {
         return 'Afsluitend blok met kop en de knop naar de kennismaking: met een foto, of als kaart onder een blog.';
+    }
+
+    public function category(): string
+    {
+        return StripCategory::Contact->value;
     }
 
     public function fields(): array

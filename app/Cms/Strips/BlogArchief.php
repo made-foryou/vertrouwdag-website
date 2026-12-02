@@ -2,6 +2,8 @@
 
 namespace App\Cms\Strips;
 
+use App\Cms\HasCataloguePreview;
+use App\Cms\StripCategory;
 use App\Support\Blog;
 use App\Support\Blogs;
 use Made\CmsPackage\Content\Strips\Fields\Button;
@@ -16,6 +18,8 @@ use Made\CmsPackage\Content\Strips\StripType;
  */
 final class BlogArchief extends StripType
 {
+    use HasCataloguePreview;
+
     public function key(): string
     {
         return 'blog-archief';
@@ -29,6 +33,11 @@ final class BlogArchief extends StripType
     public function description(): string
     {
         return 'Alle artikelen onder /blog, het nieuwste eerst, met een melding als een onderwerp nog leeg is.';
+    }
+
+    public function category(): string
+    {
+        return StripCategory::Blog->value;
     }
 
     public function fields(): array

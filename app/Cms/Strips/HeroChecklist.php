@@ -2,6 +2,8 @@
 
 namespace App\Cms\Strips;
 
+use App\Cms\HasCataloguePreview;
+use App\Cms\StripCategory;
 use App\Cms\Velden;
 use Made\CmsPackage\Content\Strips\Fields\LongText;
 use Made\CmsPackage\Content\Strips\Fields\Text;
@@ -19,6 +21,8 @@ use Made\CmsPackage\Content\Strips\StripType;
  */
 final class HeroChecklist extends StripType
 {
+    use HasCataloguePreview;
+
     public function key(): string
     {
         return 'hero-checklist';
@@ -32,6 +36,11 @@ final class HeroChecklist extends StripType
     public function description(): string
     {
         return 'Opening met een visual, kop, tekst en het aanmeldformulier voor de checklist.';
+    }
+
+    public function category(): string
+    {
+        return StripCategory::Opening->value;
     }
 
     public function fields(): array

@@ -2,6 +2,8 @@
 
 namespace App\Cms\Strips;
 
+use App\Cms\HasCataloguePreview;
+use App\Cms\StripCategory;
 use App\Cms\Velden;
 use Made\CmsPackage\Content\Strips\Fields\LongText;
 use Made\CmsPackage\Content\Strips\Fields\Text;
@@ -19,6 +21,8 @@ use Made\CmsPackage\Content\Strips\StripType;
  */
 final class ChecklistAanmelding extends StripType
 {
+    use HasCataloguePreview;
+
     public function key(): string
     {
         return 'checklist-aanmelding';
@@ -32,6 +36,11 @@ final class ChecklistAanmelding extends StripType
     public function description(): string
     {
         return 'De gratis checklist met een visual en het aanmeldformulier.';
+    }
+
+    public function category(): string
+    {
+        return StripCategory::Contact->value;
     }
 
     public function fields(): array

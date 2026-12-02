@@ -2,6 +2,8 @@
 
 namespace App\Cms\Strips;
 
+use App\Cms\HasCataloguePreview;
+use App\Cms\StripCategory;
 use App\Cms\Velden;
 use Made\CmsPackage\Content\Strips\Fields\Items;
 use Made\CmsPackage\Content\Strips\Fields\LongText;
@@ -19,6 +21,8 @@ use Made\CmsPackage\Content\Strips\StripType;
  */
 final class HeroFaq extends StripType
 {
+    use HasCataloguePreview;
+
     public function key(): string
     {
         return 'hero-faq';
@@ -32,6 +36,11 @@ final class HeroFaq extends StripType
     public function description(): string
     {
         return 'Opening met kop, tekst, een link naar WhatsApp en briefjes met vragen.';
+    }
+
+    public function category(): string
+    {
+        return StripCategory::Opening->value;
     }
 
     public function fields(): array

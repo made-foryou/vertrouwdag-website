@@ -2,6 +2,8 @@
 
 namespace App\Cms\Strips;
 
+use App\Cms\HasCataloguePreview;
+use App\Cms\StripCategory;
 use App\Cms\Velden;
 use Made\CmsPackage\Content\Strips\Fields\Items;
 use Made\CmsPackage\Content\Strips\Fields\LongText;
@@ -19,6 +21,8 @@ use Made\CmsPackage\Content\Strips\StripType;
  */
 final class TweeKolommen extends StripType
 {
+    use HasCataloguePreview;
+
     public function key(): string
     {
         return 'twee-kolommen';
@@ -32,6 +36,11 @@ final class TweeKolommen extends StripType
     public function description(): string
     {
         return 'Grote kop met een inleiding en twee kolommen met een foto en een kaart.';
+    }
+
+    public function category(): string
+    {
+        return StripCategory::TextAndPhotos->value;
     }
 
     public function fields(): array

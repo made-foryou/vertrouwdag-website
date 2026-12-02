@@ -2,6 +2,8 @@
 
 namespace App\Cms\Strips;
 
+use App\Cms\HasCataloguePreview;
+use App\Cms\StripCategory;
 use App\Cms\Velden;
 use Made\CmsPackage\Content\Strips\Fields\Choice;
 use Made\CmsPackage\Content\Strips\Fields\RichText;
@@ -24,6 +26,8 @@ use Made\CmsPackage\Content\Strips\StripType;
  */
 final class Verhaal extends StripType
 {
+    use HasCataloguePreview;
+
     public function key(): string
     {
         return 'verhaal';
@@ -37,6 +41,11 @@ final class Verhaal extends StripType
     public function description(): string
     {
         return 'Een kop met tekst, met of zonder afbeelding ernaast.';
+    }
+
+    public function category(): string
+    {
+        return StripCategory::TextAndPhotos->value;
     }
 
     public function fields(): array

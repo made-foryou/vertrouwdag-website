@@ -2,6 +2,8 @@
 
 namespace App\Cms\Strips;
 
+use App\Cms\HasCataloguePreview;
+use App\Cms\StripCategory;
 use App\Support\Blog;
 use App\Support\Blogs;
 use Made\CmsPackage\Content\Strips\Fields\Text;
@@ -15,6 +17,8 @@ use Made\CmsPackage\Content\Strips\StripType;
  */
 final class BlogUitgelicht extends StripType
 {
+    use HasCataloguePreview;
+
     public function key(): string
     {
         return 'blog-uitgelicht';
@@ -28,6 +32,11 @@ final class BlogUitgelicht extends StripType
     public function description(): string
     {
         return 'Het nieuwste artikel onder /blog, groot. Het artikel komt vanzelf uit de pagina\'s onder Blog.';
+    }
+
+    public function category(): string
+    {
+        return StripCategory::Blog->value;
     }
 
     public function fields(): array

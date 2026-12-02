@@ -2,6 +2,8 @@
 
 namespace App\Cms\Strips;
 
+use App\Cms\HasCataloguePreview;
+use App\Cms\StripCategory;
 use App\Cms\Velden;
 use App\Support\Aanbod;
 use App\Support\Dienst;
@@ -25,6 +27,8 @@ use Made\CmsPackage\Content\Strips\StripType;
  */
 final class Vergelijking extends StripType
 {
+    use HasCataloguePreview;
+
     /**
      * De antwoorden per dienst, zoals de view ze kent.
      *
@@ -49,6 +53,11 @@ final class Vergelijking extends StripType
     public function description(): string
     {
         return 'Tabel met per onderdeel wat in welk pakket zit, met de prijzen eronder. Namen en prijzen komen uit de pakketten.';
+    }
+
+    public function category(): string
+    {
+        return StripCategory::Services->value;
     }
 
     public function fields(): array

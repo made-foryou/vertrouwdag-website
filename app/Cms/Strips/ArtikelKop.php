@@ -2,6 +2,8 @@
 
 namespace App\Cms\Strips;
 
+use App\Cms\HasCataloguePreview;
+use App\Cms\StripCategory;
 use App\Cms\Velden;
 use App\Support\Blog;
 use App\Support\Blogcategorie;
@@ -26,6 +28,8 @@ use Made\CmsPackage\Content\Strips\StripType;
  */
 final class ArtikelKop extends StripType
 {
+    use HasCataloguePreview;
+
     public function key(): string
     {
         return 'artikel-kop';
@@ -39,6 +43,11 @@ final class ArtikelKop extends StripType
     public function description(): string
     {
         return 'De kop van een blog, als eerste strook. Titel, intro, onderwerp en foto staan ook op de kaart op /blog en in het archief.';
+    }
+
+    public function category(): string
+    {
+        return StripCategory::Blog->value;
     }
 
     public function fields(): array

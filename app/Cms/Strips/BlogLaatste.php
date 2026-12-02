@@ -2,6 +2,8 @@
 
 namespace App\Cms\Strips;
 
+use App\Cms\HasCataloguePreview;
+use App\Cms\StripCategory;
 use App\Support\Blog;
 use App\Support\Blogcategorie;
 use App\Support\Blogs;
@@ -34,6 +36,8 @@ use Made\CmsPackage\Content\Strips\StripType;
  */
 final class BlogLaatste extends StripType
 {
+    use HasCataloguePreview;
+
     public function key(): string
     {
         return 'blog-laatste';
@@ -47,6 +51,11 @@ final class BlogLaatste extends StripType
     public function description(): string
     {
         return 'De drie artikelen na het nieuwste, de blogs die binnenkort komen en een knop naar het archief.';
+    }
+
+    public function category(): string
+    {
+        return StripCategory::Blog->value;
     }
 
     public function fields(): array

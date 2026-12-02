@@ -2,6 +2,8 @@
 
 namespace App\Cms\Strips;
 
+use App\Cms\HasCataloguePreview;
+use App\Cms\StripCategory;
 use App\Cms\Velden;
 use Made\CmsPackage\Content\Strips\Fields\Items;
 use Made\CmsPackage\Content\Strips\Fields\LongText;
@@ -18,6 +20,8 @@ use Made\CmsPackage\Content\Strips\StripType;
  */
 final class Reviews extends StripType
 {
+    use HasCataloguePreview;
+
     public function key(): string
     {
         return 'reviews';
@@ -31,6 +35,11 @@ final class Reviews extends StripType
     public function description(): string
     {
         return 'Reviews op papier onder een kop, de eerste met het monogram.';
+    }
+
+    public function category(): string
+    {
+        return StripCategory::Testimonials->value;
     }
 
     public function fields(): array

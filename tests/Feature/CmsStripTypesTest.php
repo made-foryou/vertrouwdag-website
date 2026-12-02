@@ -1,5 +1,6 @@
 <?php
 
+use App\Cms\StripCategory;
 use App\Cms\Strips\ChecklistAanmelding;
 use App\Cms\Strips\Diensten;
 use App\Cms\Strips\Herkenning;
@@ -100,6 +101,27 @@ test('the catalogue of the cms builds with the strip types of the pages in the c
     'vergelijking',
     'verhaal',
 ]);
+
+test('every strip type sits in a category of the catalogue, in the order the site sets', function (string $striptype) {
+    expect((new $striptype)->category())->toBeIn(config('made-cms-package.strips.categories'));
+})->with('striptypes');
+
+test('the catalogue shows every category of the site, in the order of a page', function () {
+    $categories = collect(app(StripTypes::class)->all())->map(fn (StripType $type): ?string => $type->category())->unique()->values()->all();
+
+    expect(config('made-cms-package.strips.categories'))->toBe(StripCategory::names())
+        ->and($categories)->toEqualCanonicalizing(StripCategory::names());
+});
+
+test('every strip type shows a picture of itself in the catalogue, whole and as wide as the package asks', function (string $striptype) {
+    $preview = (new $striptype)->preview();
+    $size = $preview === null ? false : getimagesize(public_path($preview));
+
+    expect($preview)->toEndWith('.webp')
+        ->and($size)->not->toBeFalse()
+        ->and($size[0] ?? null)->toBe(1440)
+        ->and($size[1] ?? PHP_INT_MAX)->toBeLessThanOrEqual(600);
+})->with('striptypes');
 
 test('every strip type of the cms renders its view with its default values', function (string $striptype) {
     $strook = strookMetStandaardwaarden(new $striptype);

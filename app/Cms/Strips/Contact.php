@@ -2,6 +2,8 @@
 
 namespace App\Cms\Strips;
 
+use App\Cms\HasCataloguePreview;
+use App\Cms\StripCategory;
 use App\Cms\Velden;
 use Made\CmsPackage\Content\Strips\Fields\LongText;
 use Made\CmsPackage\Content\Strips\Fields\Text;
@@ -17,6 +19,8 @@ use Made\CmsPackage\Content\Strips\StripType;
  */
 final class Contact extends StripType
 {
+    use HasCataloguePreview;
+
     public function key(): string
     {
         return 'contact';
@@ -30,6 +34,11 @@ final class Contact extends StripType
     public function description(): string
     {
         return 'Band met kop, tekst en briefjes naar WhatsApp, e-mail en Instagram.';
+    }
+
+    public function category(): string
+    {
+        return StripCategory::Contact->value;
     }
 
     public function fields(): array

@@ -2,6 +2,8 @@
 
 namespace App\Cms\Strips;
 
+use App\Cms\HasCataloguePreview;
+use App\Cms\StripCategory;
 use App\Cms\Velden;
 use App\Support\Contact;
 use Made\CmsPackage\Content\Strips\Fields\Items;
@@ -27,6 +29,8 @@ use Made\CmsPackage\Content\Strips\StripType;
  */
 final class Juridisch extends StripType
 {
+    use HasCataloguePreview;
+
     public function key(): string
     {
         return 'juridisch';
@@ -40,6 +44,11 @@ final class Juridisch extends StripType
     public function description(): string
     {
         return 'Lopende tekst met secties onder een eigen kop, zoals een privacyverklaring of voorwaarden.';
+    }
+
+    public function category(): string
+    {
+        return StripCategory::TextAndPhotos->value;
     }
 
     public function fields(): array

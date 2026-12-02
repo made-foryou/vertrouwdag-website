@@ -2,6 +2,8 @@
 
 namespace App\Cms\Strips;
 
+use App\Cms\HasCataloguePreview;
+use App\Cms\StripCategory;
 use App\Cms\Velden;
 use Made\CmsPackage\Content\Strips\Fields\LongText;
 use Made\CmsPackage\Content\Strips\Fields\Text;
@@ -18,6 +20,8 @@ use Made\CmsPackage\Content\Strips\StripType;
  */
 final class Leveranciers extends StripType
 {
+    use HasCataloguePreview;
+
     public function key(): string
     {
         return 'leveranciers';
@@ -31,6 +35,11 @@ final class Leveranciers extends StripType
     public function description(): string
     {
         return 'Oproep aan leveranciers, met een knop naar de mail en een link naar WhatsApp.';
+    }
+
+    public function category(): string
+    {
+        return StripCategory::Contact->value;
     }
 
     public function fields(): array

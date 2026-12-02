@@ -2,6 +2,8 @@
 
 namespace App\Cms\Strips;
 
+use App\Cms\HasCataloguePreview;
+use App\Cms\StripCategory;
 use App\Support\Aanbod;
 use App\Support\FaqSchema;
 use App\Support\Pakket;
@@ -38,6 +40,8 @@ use Made\CmsPackage\Content\Strips\StripType;
  */
 final class Faq extends StripType
 {
+    use HasCataloguePreview;
+
     /**
      * De waarde van de keuze prijzen die de zin boven het antwoord zet.
      */
@@ -73,6 +77,11 @@ final class Faq extends StripType
     public function description(): string
     {
         return 'Vragen met een antwoord dat openklapt, ook voor zoekmachines, in hooguit drie tabbladen. Een antwoord kan de prijzen van de pakketten noemen.';
+    }
+
+    public function category(): string
+    {
+        return StripCategory::TextAndPhotos->value;
     }
 
     public function fields(): array

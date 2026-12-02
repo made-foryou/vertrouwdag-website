@@ -2,6 +2,8 @@
 
 namespace App\Cms\Strips;
 
+use App\Cms\HasCataloguePreview;
+use App\Cms\StripCategory;
 use App\Cms\Velden;
 use Made\CmsPackage\Content\Strips\Fields\Button;
 use Made\CmsPackage\Content\Strips\Fields\RichText;
@@ -19,6 +21,8 @@ use Made\CmsPackage\Content\Strips\StripType;
  */
 final class OverMijIntro extends StripType
 {
+    use HasCataloguePreview;
+
     public function key(): string
     {
         return 'over-mij-intro';
@@ -32,6 +36,11 @@ final class OverMijIntro extends StripType
     public function description(): string
     {
         return 'Korte kennismaking met Romy, met haar foto, een polaroid en een knop naar haar verhaal.';
+    }
+
+    public function category(): string
+    {
+        return StripCategory::TextAndPhotos->value;
     }
 
     public function fields(): array
