@@ -124,6 +124,23 @@ describe('knop', function () {
         ['aubergine', 'btn btn--a'],
     ]);
 
+    test('a button with the link of a Button field opens it the way the link says', function (?string $target, ?string $rel) {
+        $document = renderComponent('<x-knop :link="$link" variant="secundair" data-cms-field="knop">Lees verder</x-knop>', [
+            'link' => button('Lees verder', 'https://example.com/', $target, $rel)['link'],
+        ]);
+        $knop = $document->querySelector('a');
+
+        expect($knop?->getAttribute('href'))->toBe('https://example.com/')
+            ->and($knop?->getAttribute('class'))->toBe('btn btn--o')
+            ->and($knop?->getAttribute('data-cms-field'))->toBe('knop')
+            ->and($knop?->getAttribute('target'))->toBe($target)
+            ->and($knop?->getAttribute('rel'))->toBe($rel)
+            ->and(platteTekst($knop))->toBe('Lees verder');
+    })->with([
+        'in the same tab' => [null, null],
+        'in a new tab' => ['_blank', 'noopener'],
+    ]);
+
     test('a button without a href is a button of type button unless another type is given', function () {
         $document = renderComponent('<x-knop klein>Agenda tonen</x-knop><x-knop type="submit">Versturen</x-knop>');
         $knoppen = $document->querySelectorAll('button');

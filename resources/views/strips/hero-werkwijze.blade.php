@@ -17,7 +17,7 @@
             <div class="row">
                 <x-knop :href="url(config('vertrouwdag.cta.pad'))">{{ config('vertrouwdag.cta.label') }}</x-knop>
                 @if ($strip->knop)
-                    <x-knop :href="$strip->knop['url']" variant="secundair" data-cms-field="knop">{{ $strip->knop['text'] }}</x-knop>
+                    <x-knop :link="$strip->knop['link']" variant="secundair" data-cms-field="knop">{{ $strip->knop['text'] }}</x-knop>
                 @endif
             </div>
         </div>

@@ -20,7 +20,7 @@
         </div>
         <p class="posts__empty" @if (filled($strip->blogs)) hidden @endif data-cms-field="leeg">{{ $strip->leeg }}</p>
         @if ($strip->knop)
-            <div class="center" style="padding-top:48px"><x-knop :href="$strip->knop['url']" variant="secundair" data-cms-field="knop">{{ $strip->knop['text'] }}</x-knop></div>
+            <div class="center" style="padding-top:48px"><x-knop :link="$strip->knop['link']" variant="secundair" data-cms-field="knop">{{ $strip->knop['text'] }}</x-knop></div>
         @endif
     </div>
 </section>

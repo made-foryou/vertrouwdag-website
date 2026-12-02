@@ -61,7 +61,7 @@
     $label = (string) $strip->label;
     $labelBegin = str_contains($label, ' ') ? Str::beforeLast($label, ' ').' ' : '';
     $labelEind = Str::afterLast($label, ' ');
-    $eersteKnop = $strip->eerste_knop ?? ['text' => config('vertrouwdag.cta.label'), 'url' => config('vertrouwdag.cta.pad')];
+    $eersteKnop = $strip->eerste_knop ?? ['text' => config('vertrouwdag.cta.label'), 'link' => ['href' => config('vertrouwdag.cta.pad'), 'target' => null, 'rel' => null]];
 @endphp
 <section data-cms-strip="{{ $strip->id }}">
     <div @class(array_filter(['wrap hero', $opmaak['wrap']['klasse']])) @if ($opmaak['wrap']['stijl']) style="{{ $opmaak['wrap']['stijl'] }}" @endif>
@@ -78,13 +78,13 @@
             <p class="lead lead--breed" data-cms-field="tekst"><x-regels :tekst="$strip->tekst" /></p>
             @if ($variant === 'over-mij')
                 @if ($strip->knop)
-                    <div class="row"><x-knop :href="$strip->knop['url']" data-cms-field="knop">{{ $strip->knop['text'] }}</x-knop></div>
+                    <div class="row"><x-knop :link="$strip->knop['link']" data-cms-field="knop">{{ $strip->knop['text'] }}</x-knop></div>
                 @endif
             @else
                 <div class="row">
-                    <x-knop :href="$eersteKnop['url']" data-cms-field="eerste_knop">{{ $eersteKnop['text'] }}</x-knop>
+                    <x-knop :link="$eersteKnop['link']" data-cms-field="eerste_knop">{{ $eersteKnop['text'] }}</x-knop>
                     @if ($strip->knop)
-                        <x-knop :href="$strip->knop['url']" variant="secundair" data-cms-field="knop">{{ $strip->knop['text'] }}</x-knop>
+                        <x-knop :link="$strip->knop['link']" variant="secundair" data-cms-field="knop">{{ $strip->knop['text'] }}</x-knop>
                     @endif
                 </div>
             @endif
