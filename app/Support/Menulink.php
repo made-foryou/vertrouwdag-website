@@ -4,6 +4,7 @@ namespace App\Support;
 
 use Illuminate\Http\Request;
 use Made\CmsPackage\Content\Actions\ListMenuPages;
+use Made\CmsPackage\Content\Data\PageNode;
 use Made\CmsPackage\Content\Data\PagePath;
 
 /**
@@ -21,26 +22,41 @@ final readonly class Menulink
     /**
      * @param  string  $pad  het adres van de pagina, zoals /diensten
      * @param  string  $label  de titel van de pagina in het CMS
+     * @param  list<self>  $submenu  the pages under this one in the menu, in menu order; empty without a submenu
      */
     public function __construct(
         public string $pad,
         public string $label,
+        public array $submenu = [],
     ) {}
 
     /**
      * De pagina's bovenaan de boom die gepubliceerd zijn en in het menu
-     * staan, in de volgorde van het pagina's-scherm. Een pagina onder een
-     * menu-item komt er niet in: het ontwerp heeft geen submenu.
+     * staan, in de volgorde van het pagina's-scherm. De pagina's die
+     * daaronder in het menu staan, vormen het submenu van die link. Het
+     * ontwerp heeft één laag submenu: een pagina nog een laag dieper komt
+     * niet in het menu.
      *
      * @return list<self>
      */
     public static function hoofdmenu(): array
     {
+        return self::linksTo(ListMenuPages::run()->roots, withSubmenus: true);
+    }
+
+    /**
+     * @param  list<PageNode>  $pages
+     * @return list<self>
+     */
+    private static function linksTo(array $pages, bool $withSubmenus): array
+    {
         $links = [];
 
-        foreach (ListMenuPages::run()->roots as $pagina) {
-            if ($pagina->path !== null) {
-                $links[] = new self($pagina->path->value, $pagina->title);
+        foreach ($pages as $page) {
+            if ($page->path !== null) {
+                $submenu = $withSubmenus ? self::linksTo($page->children, withSubmenus: false) : [];
+
+                $links[] = new self($page->path->value, $page->title, $submenu);
             }
         }
 
@@ -61,5 +77,25 @@ final readonly class Menulink
         $pad = ltrim($this->pad, '/');
 
         return $request->is($pad, $pad.'/*');
+    }
+
+    /**
+     * Whether the link marks the page of the request (aria-current): it is active and none of its submenu links is,
+     * so only one link in the menu marks the page. The stylesheet still shows the menu item of an active submenu link
+     * as active.
+     */
+    public function marksCurrentPage(Request $request): bool
+    {
+        if (! $this->isActief($request)) {
+            return false;
+        }
+
+        foreach ($this->submenu as $link) {
+            if ($link->isActief($request)) {
+                return false;
+            }
+        }
+
+        return true;
     }
 }

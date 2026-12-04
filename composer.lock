@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d340fb89ee49afe7588263ead5a122e3",
+    "content-hash": "b38380c315c63bbf2307bd7000bd1733",
     "packages": [
         {
             "name": "aws/aws-crt-php",
@@ -2781,16 +2781,16 @@
         },
         {
             "name": "made-foryou/made-cms-package",
-            "version": "v0.2.0",
+            "version": "v0.3.0",
             "source": {
                 "type": "git",
                 "url": "git@github.com:made-foryou/made-cms-package.git",
-                "reference": "362a5358195fa1d662eb9f105081bd48c1a45075"
+                "reference": "23c8a320293d694944a4a34d7647c99c47955091"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/made-foryou/made-cms-package/zipball/362a5358195fa1d662eb9f105081bd48c1a45075",
-                "reference": "362a5358195fa1d662eb9f105081bd48c1a45075",
+                "url": "https://api.github.com/repos/made-foryou/made-cms-package/zipball/23c8a320293d694944a4a34d7647c99c47955091",
+                "reference": "23c8a320293d694944a4a34d7647c99c47955091",
                 "shasum": ""
             },
             "require": {
@@ -2909,7 +2909,7 @@
                 "made-cms-package",
                 "made-foryou"
             ],
-            "time": "2026-12-02T08:32:55+00:00"
+            "time": "2026-12-04T08:35:28+00:00"
         },
         {
             "name": "monolog/monolog",
