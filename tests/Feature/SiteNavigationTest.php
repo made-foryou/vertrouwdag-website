@@ -2,6 +2,7 @@
 
 use Database\Seeders\HomepaginaSeeder;
 use Database\Seeders\PaginasSeeder;
+use Dom\Element;
 use Dom\HTMLDocument;
 use Dom\Node;
 use Made\CmsPackage\Content\Actions\CreatePage;
@@ -14,13 +15,43 @@ use Made\CmsPackage\Content\Data\PagePath;
 use Made\CmsPackage\Content\Models\Page;
 
 /**
- * De labels van het hoofdmenu, van links naar rechts, zonder de knop.
+ * De labels van het hoofdmenu, van links naar rechts, zonder de knop en
+ * zonder de links in een submenu.
  *
  * @return list<string>
  */
 function menulabels(HTMLDocument $document): array
 {
+    return tekstenVan($document->querySelectorAll('#site-nav > a:not(.btn), #site-nav .nav-sub__top'));
+}
+
+/**
+ * The menu item with a submenu that links to the page at the path, or null when that item has no submenu.
+ */
+function menuItemWithSubmenu(HTMLDocument $document, string $path): ?Element
+{
+    foreach ($document->querySelectorAll('#site-nav .nav-sub') as $item) {
+        if ($item->querySelector('.nav-sub__top')?->getAttribute('href') === url($path)) {
+            return $item;
+        }
+    }
+
+    return null;
+}
+
+/**
+ * The labels of every link in the main menu, submenus included.
+ *
+ * @return list<string>
+ */
+function allMenuLabels(HTMLDocument $document): array
+{
     return tekstenVan($document->querySelectorAll('#site-nav a:not(.btn)'));
+}
+
+function pageAt(string $path): Page
+{
+    return Page::query()->atPath(PagePath::fromString($path))->sole();
 }
 
 /**
@@ -135,16 +166,69 @@ test('a published page with changes in its draft stays in the menu', function ()
     expect(menulabels(documentVoor('/')))->toBe(['Diensten', 'Werkwijze', 'Over mij', 'Blog', 'Veelgestelde vragen']);
 });
 
-test('a page under a menu item stays out of the menu and keeps that menu item active', function () {
+test('a page out of the menu under a menu item stays out of the menu and keeps that menu item active', function () {
     $this->seed(PaginasSeeder::class);
-    $diensten = Page::query()->atPath(PagePath::fromString('/diensten'))->sole();
-    Page::factory()->published()->under($diensten)->at('/diensten/bruiloft-in-het-buitenland')->create(['title' => 'Bruiloft in het buitenland']);
+    Page::factory()->published()->inMenu(false)->under(pageAt('/diensten'))->at('/diensten/bruiloft-in-het-buitenland')->create(['title' => 'Bruiloft in het buitenland']);
 
     $document = documentVoor('/diensten/bruiloft-in-het-buitenland');
 
-    expect(menulabels($document))->toBe(['Diensten', 'Werkwijze', 'Over mij', 'Blog', 'Veelgestelde vragen'])
+    expect(allMenuLabels($document))->toBe(['Diensten', 'Werkwijze', 'Over mij', 'Blog', 'Veelgestelde vragen'])
+        ->and($document->querySelector('#site-nav .nav-sub'))->toBeNull()
         ->and(actieveMenulinks($document))->toBe([url('/diensten')]);
 });
+
+test('the published pages in the menu under a menu item form its submenu, in the order of the cms', function () {
+    $this->seed(PaginasSeeder::class);
+    $diensten = pageAt('/diensten');
+    Page::factory()->published()->under($diensten)->atPosition(1)->at('/diensten/bruiloft-in-het-buitenland')->create(['title' => 'Bruiloft in het buitenland']);
+    Page::factory()->published()->under($diensten)->atPosition(0)->at('/diensten/dagcoordinatie')->create(['title' => 'De Dag in handen']);
+    Page::factory()->under($diensten)->atPosition(2)->at('/diensten/nog-een-concept')->create(['title' => 'Nog een concept']);
+
+    $document = documentVoor('/');
+    $submenuLinks = menuItemWithSubmenu($document, '/diensten')?->querySelectorAll('.nav-sub__menu a');
+
+    expect(menulabels($document))->toBe(['Diensten', 'Werkwijze', 'Over mij', 'Blog', 'Veelgestelde vragen'])
+        ->and(attributenVan($submenuLinks, 'href'))->toBe([url('/diensten/dagcoordinatie'), url('/diensten/bruiloft-in-het-buitenland')])
+        ->and(tekstenVan($submenuLinks))->toBe(['De Dag in handen', 'Bruiloft in het buitenland']);
+});
+
+test('every submenu has a closed toggle that controls that submenu', function () {
+    $this->seed(PaginasSeeder::class);
+    Page::factory()->published()->under(pageAt('/diensten'))->at('/diensten/dagcoordinatie')->create(['title' => 'De Dag in handen']);
+    Page::factory()->published()->under(pageAt('/werkwijze'))->at('/werkwijze/de-dag-zelf')->create(['title' => 'De dag zelf']);
+
+    $document = documentVoor('/');
+    $submenuIds = [];
+
+    foreach (['/diensten' => 'Diensten', '/werkwijze' => 'Werkwijze'] as $path => $label) {
+        $item = menuItemWithSubmenu($document, $path);
+        $toggle = $item?->querySelector('button.nav-sub__btn');
+        $submenuIds[] = $item?->querySelector('.nav-sub__menu')?->getAttribute('id');
+
+        expect($toggle?->getAttribute('type'))->toBe('button')
+            ->and($toggle->getAttribute('aria-expanded'))->toBe('false')
+            ->and($toggle->getAttribute('aria-controls'))->toBe(end($submenuIds))
+            ->and($toggle->getAttribute('aria-label'))->toBe("Submenu {$label}");
+    }
+
+    expect($submenuIds)->each->not->toBeEmpty()
+        ->and(array_unique($submenuIds))->toHaveCount(2);
+});
+
+test('only the link of the page in the submenu is the current page, also on a page under it', function (string $address, string $currentPath) {
+    $this->seed(PaginasSeeder::class);
+    $abroad = Page::factory()->published()->under(pageAt('/diensten'))->at('/diensten/bruiloft-in-het-buitenland')->create(['title' => 'Bruiloft in het buitenland']);
+    Page::factory()->published()->under($abroad)->at('/diensten/bruiloft-in-het-buitenland/italie')->create(['title' => 'Italië']);
+
+    $document = documentVoor($address);
+
+    expect(actieveMenulinks($document))->toBe([url($currentPath)])
+        ->and(allMenuLabels($document))->toBe(['Diensten', 'Bruiloft in het buitenland', 'Werkwijze', 'Over mij', 'Blog', 'Veelgestelde vragen']);
+})->with([
+    'on the menu item itself' => ['/diensten', '/diensten'],
+    'on the page in the submenu' => ['/diensten/bruiloft-in-het-buitenland', '/diensten/bruiloft-in-het-buitenland'],
+    'on a page under the page in the submenu' => ['/diensten/bruiloft-in-het-buitenland/italie', '/diensten/bruiloft-in-het-buitenland'],
+]);
 
 test('the homepage in the menu is only active on the homepage itself', function (string $adres, string $actiefPad) {
     $this->seed(PaginasSeeder::class);

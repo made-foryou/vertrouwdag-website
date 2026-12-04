@@ -145,6 +145,17 @@ a{color:var(--aubergine)}a:hover{color:var(--groen)}
 .site-nav .btn{display:none}
 .nav-toggle{display:none;width:48px;height:48px;border-radius:999px;border:0;background:var(--lila);align-items:center;justify-content:center;cursor:pointer}
 .nav-toggle svg path{transition:transform var(--motion-short) var(--ease),opacity var(--motion-short) var(--ease)}
+/* Just above the mobile menu the header is narrow, the more so with the toggle of a submenu: the links move closer
+   together, as in the design. The design keeps the links on one line as well; here a link may still break, so a long
+   menu never pushes the header wider than the screen. */
+.site-header__cta{white-space:nowrap}
+.site-header__logo{flex-shrink:0}
+@media (min-width:1041px) and (max-width:1200px){
+  .site-header__in{gap:12px 20px}
+  .site-nav{gap:0 16px}
+  .site-nav a{letter-spacing:.1em}
+  .site-header__cta{padding:0 18px;letter-spacing:.1em}
+}
 
 @media (max-width:1040px){
   .site-header__logo img{height:46px}
@@ -176,6 +187,36 @@ a{color:var(--aubergine)}a:hover{color:var(--groen)}
   .nav-toggle[aria-expanded="true"] .l1{transform:rotate(45deg) translateY(6px)}
   .nav-toggle[aria-expanded="true"] .l2{transform:rotate(-45deg)}
   .nav-toggle[aria-expanded="true"] .l3{opacity:0}
+}
+
+/* ---------- Submenu ---------- */
+/* A menu item with pages under it in the menu (resources/views/components/site-header.blade.php). On a wide screen
+   the submenu drops down on hover and with the toggle; in the mobile menu the toggle folds it open. Only the link of
+   the page itself carries aria-current, so the menu item shows itself active through :has(). */
+.nav-sub{position:relative;display:flex;align-items:center;gap:6px}
+.nav-sub__btn{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-left:-2px;padding:0;border:0;border-radius:999px;background:transparent;color:var(--groen);cursor:pointer;transition:background .25s,color .25s}
+.nav-sub__btn svg{transition:transform .3s var(--ease)}
+.nav-sub__btn:hover,.nav-sub.is-open .nav-sub__btn{background:var(--lila);color:var(--aubergine)}
+.site-nav .nav-sub:has(.nav-sub__menu [aria-current="page"]) .nav-sub__top{color:var(--aubergine);text-decoration:underline;text-underline-offset:8px;text-decoration-color:var(--lila-mid)}
+.site-nav .nav-sub__menu a{display:block;padding:11px 16px;border-radius:10px;font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--groen);white-space:nowrap;background:none;transition:background .2s,color .2s}
+.site-nav .nav-sub__menu a:hover,.site-nav .nav-sub__menu a:focus-visible,.site-nav .nav-sub__menu a[aria-current="page"]{background:var(--salie);color:var(--aubergine);text-decoration:none}
+@media (min-width:1041px){
+  .nav-sub__menu{position:absolute;top:calc(100% + 12px);left:-16px;min-width:230px;display:flex;flex-direction:column;padding:8px;background:var(--papier);border:1px solid var(--lijn);border-radius:14px;box-shadow:var(--schaduw-sm);opacity:0;visibility:hidden;translate:0 6px;transition:opacity .2s,translate .25s var(--ease),visibility 0s .25s;z-index:50}
+  /* bridges the gap between the menu item and the submenu, so the pointer can cross it without closing the submenu */
+  .nav-sub__menu::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}
+  /* Focus on the menu item or its toggle does not open it, as it does in the design: Escape could not close it then.
+     The keyboard opens it with the toggle; focus in the submenu keeps it open. */
+  .nav-sub:hover .nav-sub__menu,.nav-sub__menu:focus-within,.nav-sub.is-open .nav-sub__menu{opacity:1;visibility:visible;translate:0 0;transition:opacity .2s,translate .25s var(--ease),visibility 0s}
+  .nav-sub:hover .nav-sub__btn svg,.nav-sub.is-open .nav-sub__btn svg{transform:rotate(180deg)}
+}
+@media (max-width:1040px){
+  .nav-sub{flex-wrap:wrap;gap:0;border-bottom:1px dashed rgba(64,72,48,.18)}
+  .site-nav .nav-sub__top{flex:1;border-bottom:0}
+  .nav-sub__btn{width:40px;height:40px;margin:0;background:var(--salie)}
+  .nav-sub.is-open .nav-sub__btn svg{transform:rotate(180deg)}
+  .nav-sub__menu{display:none;flex-basis:100%;flex-direction:column;padding:0 0 12px 12px}
+  .nav-sub.is-open .nav-sub__menu{display:flex}
+  .site-nav .nav-sub__menu a{padding:13px 12px;border-bottom:0;color:var(--grijs)}
 }
 
 /* ---------- Secties ---------- */
@@ -446,9 +487,10 @@ html:not(.motion) *::details-content{transition:none!important}
    ========================================================== */
 @media (hover:hover){
   /* menu: lijntje groeit onder het woord */
-  .site-nav a:not(.btn){background:linear-gradient(var(--lila-mid),var(--lila-mid)) left calc(100% - 8px)/0 1px no-repeat;transition:color .3s,background-size .4s var(--ease)}
-  .site-nav a:not(.btn):hover{background-size:100% 1px}
-  .site-nav a[aria-current="page"]{text-decoration:none;background-size:100% 1px}
+  /* not in a submenu, whose links get a background instead; :where() keeps the specificity of these rules as it was */
+  .site-nav a:not(.btn,:where(.nav-sub__menu a)){background:linear-gradient(var(--lila-mid),var(--lila-mid)) left calc(100% - 8px)/0 1px no-repeat;transition:color .3s,background-size .4s var(--ease)}
+  .site-nav a:not(.btn,:where(.nav-sub__menu a)):hover{background-size:100% 1px}
+  .site-nav a[aria-current="page"],.site-nav .nav-sub:has(.nav-sub__menu [aria-current="page"]) .nav-sub__top{text-decoration:none;background-size:100% 1px}
 
   /* knoppen: hartje schuift mee */
   .btn svg{transition:transform .4s var(--ease)}
