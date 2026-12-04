@@ -10,6 +10,7 @@
 
 import fotosLaden from './modules/fotos-laden';
 import mobielMenu from './modules/mobiel-menu';
+import submenu from './modules/submenu';
 import inschuiven from './modules/inschuiven';
 import swipeStapel from './modules/swipe-stapel';
 import lopendeBand from './modules/lopende-band';
@@ -23,6 +24,7 @@ import readMore from './modules/read-more';
 
 fotosLaden();
 mobielMenu();
+submenu();
 inschuiven();
 swipeStapel();
 lopendeBand();
