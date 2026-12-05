@@ -66,6 +66,22 @@ describe('the seeded legal pages', function () {
             ->and(platteTekst($prose?->querySelector('h2 + [data-cms-field="tekst"]')))->toBe('In deze voorwaarden betekent opdrachtgever het bruidspaar.');
     });
 
+    test('a table added in the cms stays a table in the introduction, a section and the closing text', function () {
+        $table = '<table><thead><tr><th>Gegevens</th><th>Bewaartermijn</th></tr></thead><tbody><tr><td>Offerte</td><td>30 dagen</td></tr></tbody></table>';
+
+        wijzigStrook('/algemene-voorwaarden', 'juridisch', fn (array $waarden): array => [
+            'inleiding' => $table,
+            'secties' => [['kop' => 'Artikel 1. Bewaren', 'tekst' => $table]],
+            'afsluiting' => $table,
+        ]);
+
+        $prose = documentVoor('/algemene-voorwaarden')->querySelector('.legal .prose');
+
+        expect(tekstenVan($prose?->querySelectorAll('[data-cms-field="inleiding"] table :is(th, td)')))->toBe(['Gegevens', 'Bewaartermijn', 'Offerte', '30 dagen']);
+        expect(tekstenVan($prose?->querySelectorAll('[data-cms-items="secties"] [data-cms-field="tekst"] table :is(th, td)')))->toBe(['Gegevens', 'Bewaartermijn', 'Offerte', '30 dagen']);
+        expect(tekstenVan($prose?->querySelectorAll('[data-cms-field="afsluiting"] table :is(th, td)')))->toBe(['Gegevens', 'Bewaartermijn', 'Offerte', '30 dagen']);
+    });
+
 });
 
 test('the privacy statement points questions to the email address from the config at the time of seeding', function () {

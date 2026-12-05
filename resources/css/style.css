@@ -922,6 +922,15 @@ html:not(.motion) .notes .note,html:not(.motion) .folders[data-deck] .folder{tra
 .legal .prose p{margin-bottom:20px;font-size:20px;line-height:1.7}
 .legal .prose .h3{margin:28px 0 10px}
 .legal code{font-size:15px;background:var(--salie);padding:2px 8px;border-radius:6px}
+/* A table in legal text, such as the retention periods, with the lines and header row of the comparison table (.cmp).
+   Words that break with a hyphen keep a wide table within the screen of a phone. The columns keep their automatic
+   width, and break-word rather than anywhere: a column then stays as wide as its words, so a short value such as 25%
+   stays on one line while a long word gives way. */
+.legal .prose table{width:100%;border-collapse:collapse;margin:0 0 28px;overflow-wrap:break-word;hyphens:auto}
+.legal .prose :is(th,td){padding:12px 16px 12px 0;text-align:left;vertical-align:top;border-bottom:1px dashed rgba(64,72,48,.22);font-size:18px;line-height:1.5;font-weight:400}
+.legal .prose :is(th,td):last-child{padding-right:0}
+.legal .prose th{font-family:var(--sans);font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--aubergine)}
+.legal .prose tr:last-child td{border-bottom:0}
 
 /* Cormorant heeft "hangende" cijfers; in prijzen en grote nummers liever op de regel */
 .price,.step__nr,.tl__badge span,.mini-steps span,.cmp td,[data-prijs],[data-prijs-incl]{font-variant-numeric:lining-nums}

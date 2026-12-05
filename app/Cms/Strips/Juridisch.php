@@ -66,13 +66,14 @@ final class Juridisch extends StripType
                 ->default('[datum]')
                 ->hint('De datum, zoals 1 december 2026. Leeg: geen datum.'),
             RichText::make('inleiding')
+                ->tables()
                 ->default('<p>Op vertrouwdag.nl gebruik ik zo min mogelijk cookies. Alleen wat nodig is om de site te laten werken staat altijd aan. Voor al het andere vraag ik eerst jullie toestemming.</p>')
                 ->hint('De tekst vóór de eerste sectie. Mag leeg blijven.'),
             Items::make('secties', [
                 Text::make('kop')
                     ->required()
                     ->hint('Wordt een tussenkop.'),
-                RichText::make('tekst')->required(),
+                RichText::make('tekst')->tables()->required(),
             ])
                 ->itemLabel('Sectie')
                 ->default([
@@ -99,6 +100,7 @@ final class Juridisch extends StripType
                 ->default('Cookie-instellingen openen')
                 ->hint('De knop opent de cookie-instellingen. Leeg: geen knop.'),
             RichText::make('afsluiting')
+                ->tables()
                 ->default('<p>Vragen? Mail naar '.self::mailLink().'. Meer over hoe ik met persoonsgegevens omga staat in de <a href="/privacyverklaring">privacyverklaring</a>.</p>')
                 ->hint('De tekst na de secties. Mag leeg blijven.'),
         ];
