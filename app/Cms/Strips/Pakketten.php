@@ -9,6 +9,7 @@ use App\Support\Dienst;
 use Made\CmsPackage\Content\Strips\Fields\Choice;
 use Made\CmsPackage\Content\Strips\Fields\Items;
 use Made\CmsPackage\Content\Strips\Fields\LongText;
+use Made\CmsPackage\Content\Strips\Fields\Money;
 use Made\CmsPackage\Content\Strips\Fields\RichText;
 use Made\CmsPackage\Content\Strips\Fields\Text;
 use Made\CmsPackage\Content\Strips\StripType;
@@ -21,9 +22,11 @@ use Made\CmsPackage\Content\Strips\StripType;
  * Dit is de enige plek voor de prijzen (besluit Menno, 2026-11-12, zie
  * #17). De homepage, de vergelijking, de omschrijving voor zoekmachines
  * en de veelgestelde vragen lezen ze hier via App\Support\Aanbod. De
- * prijs is tekst, want het package kent nog geen getal; de site leest er
- * een heel bedrag uit (App\Support\Prijs::uitTekst) en rekent zelf het
- * bedrag inclusief btw uit.
+ * prijs is een bedrag inclusief btw (veld Money): Romy kiest dat bedrag,
+ * want haar klanten zijn vooral particulieren. De site rekent het bedrag
+ * exclusief btw terug (App\Support\Prijs). Tot 2026-12-05 was de prijs
+ * tekst in hele euro's exclusief btw; de migratie
+ * convert_package_prices_to_incl_vat rekende die om.
  *
  * Het veld dienst legt de kleur en het anker van de map vast
  * (App\Support\Dienst), en de foto zolang er geen gekozen is (#21). Het
@@ -92,10 +95,11 @@ final class Pakketten extends StripType
                 Velden::foto('foto', 'Vierkant op de polaroid, liggend op het mapje op mobiel. Sfeer: Google leest de alt-tekst van het bestand, schermlezers slaan de foto over.'),
                 Text::make('bijschrift')
                     ->label('Bijschrift bij de polaroid'),
-                Text::make('prijs')
-                    ->label('Prijs excl. btw')
+                Money::make('prijs')
+                    ->label('Prijs incl. btw')
                     ->required()
-                    ->hint('In hele euro\'s, zonder centen, zoals 1850. De site rekent het bedrag inclusief btw zelf uit. Deze prijs staat ook op de homepage en in de veelgestelde vragen.'),
+                    ->min(1)
+                    ->hint('Het bedrag inclusief btw, zonder punt voor de duizendtallen: 1850 of 1850,50. De site rekent het bedrag exclusief btw zelf uit. Deze prijs staat ook op de homepage en in de veelgestelde vragen.'),
             ])
                 ->min(1)
                 ->max(3)
@@ -108,7 +112,7 @@ final class Pakketten extends StripType
                         'omschrijving' => '<p><strong>Voor stellen</strong> die zelf graag plannen, maar op de dag niets meer willen regelen.</p>',
                         'kenmerken' => "Overdracht zes weken voor de bruiloft\nDraaiboek en tijdsplanning\nAfstemming met alle leveranciers\nAanwezig van opbouw tot laatste dans",
                         'bijschrift' => 'op de dag zelf',
-                        'prijs' => '850',
+                        'prijs' => '1028,50',
                     ],
                     [
                         'dienst' => Dienst::Partial->value,
@@ -117,7 +121,7 @@ final class Pakketten extends StripType
                         'omschrijving' => '<p><strong>Voor stellen</strong> die de locatie al hebben en hulp willen bij de rest.</p>',
                         'kenmerken' => "Alles uit De Dag in handen\nLeveranciers voorstellen en offertes vergelijken\nPlanning en budgetoverzicht\nDrie vaste overlegmomenten",
                         'bijschrift' => 'hand in hand',
-                        'prijs' => '1850',
+                        'prijs' => '2238,50',
                     ],
                     [
                         'dienst' => Dienst::Full->value,
@@ -126,7 +130,7 @@ final class Pakketten extends StripType
                         'omschrijving' => '<p><strong>Voor stellen</strong> die bij het begin staan en alles in vertrouwde handen willen leggen.</p>',
                         'kenmerken' => "Alles uit Hand in hand\nLocaties zoeken en samen bezichtigen\nConcept en styling uitwerken\nOnbeperkt contact, ook de dag erna",
                         'bijschrift' => 'van begin tot eind',
-                        'prijs' => '3500',
+                        'prijs' => '4235',
                     ],
                 ])
                 ->hint('Elke dienst één keer. De eerste map staat open.'),

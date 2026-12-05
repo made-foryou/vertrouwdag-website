@@ -17,9 +17,9 @@
     schermlezers slaan hem over. omschrijving is opgemaakte tekst met een eigen alinea,
     dus ze staat in een div. kenmerken is één tekst met een kenmerk per
     regel. Het package kent geen lijst in een lijst; een wijziging daarin
-    herlaadt de frame. prijs is de tekst van de redacteur, in hele euro's
-    exclusief btw (App\Support\Prijs::uitTekst). Een onleesbare prijs
-    geeft geen prijsregel. Deze prijzen gelden voor de hele site
+    herlaadt de frame. prijs is het bedrag inclusief btw uit het veld
+    Money (App\Support\Prijs::fromMoney). Zonder bedrag is er geen
+    prijsregel. Deze prijzen gelden voor de hele site
     (App\Support\Aanbod).
 --}}
 @use('App\Support\Dienst')
@@ -40,7 +40,7 @@
             'welkeDienst' => $welkeDienst,
             'kleur' => $welkeDienst->kleur(),
             'plaatsing' => $plaatsing[$welkeDienst->value],
-            'prijs' => Prijs::uitTekst(is_string($dienst['prijs'] ?? null) ? $dienst['prijs'] : null),
+            'prijs' => Prijs::fromMoney($dienst['prijs'] ?? null),
             'kenmerken' => array_values(array_filter($regels, fn (string $regel): bool => $regel !== '')),
         ];
     }, $strip->diensten ?? []);

@@ -159,7 +159,7 @@ describe('dienstkaart', function () {
                 <x-slot:titel data-cms-field="titel">De Dag in handen</x-slot:titel>
                 <x-slot:omschrijving>Ik neem het zes weken ervoor over.</x-slot:omschrijving>
             </x-dienstkaart>
-            BLADE, ['prijs' => new Prijs(850, 21)]);
+            BLADE, ['prijs' => new Prijs(102850, 21)]);
         $kaart = $document->querySelector('a.folder');
         $body = $kaart?->querySelector('.folder__body');
 
@@ -177,7 +177,7 @@ describe('dienstkaart', function () {
                 <x-slot:titel>De Dag in handen</x-slot:titel>
                 <x-slot:omschrijving><p><strong>Voor stellen</strong> die zelf plannen.</p></x-slot:omschrijving>
             </x-dienstkaart>
-            BLADE, ['prijs' => new Prijs(850, 21)]);
+            BLADE, ['prijs' => new Prijs(102850, 21)]);
         $kaart = $document->querySelector('article.folder[data-for="dagcoordinatie"]');
         $body = $kaart?->querySelector('.folder__body');
         $knop = $body?->querySelector('a.btn');
@@ -198,7 +198,7 @@ describe('dienstkaart', function () {
                 <x-slot:titel>Titel</x-slot:titel>
                 <x-slot:omschrijving>Omschrijving</x-slot:omschrijving>
             </x-dienstkaart>
-            BLADE, ['kleur' => $kleur, 'prijs' => new Prijs(850, 21)]);
+            BLADE, ['kleur' => $kleur, 'prijs' => new Prijs(102850, 21)]);
 
         expect($document->querySelector('article')?->getAttribute('class'))->toBe("folder f-{$kleur}")
             ->and($document->querySelector('.folder__body > p')?->getAttribute('class'))->toBe($eyebrow)

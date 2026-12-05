@@ -1,5 +1,6 @@
 <?php
 
+use App\Support\Dienst;
 use Database\Seeders\PaginasSeeder;
 use Dom\HTMLDocument;
 use Made\CmsPackage\Access\Enums\Role;
@@ -35,8 +36,17 @@ test('the services page shows the three prices including and excluding vat', fun
     'in the comparison' => ['#vergelijk'],
 ]);
 
+test('the price including vat stays as the editor gave it and the price excluding vat follows the vat percentage', function () {
+    config()->set('vertrouwdag.btw_percentage', 9);
+
+    $document = documentVoor('/diensten');
+
+    expect(tekstenVan($document->querySelectorAll('.tf__panel [data-prijs-incl]')))->toBe(['€1.028,50', '€2.238,50', '€4.235'])
+        ->and(tekstenVan($document->querySelectorAll('.tf__panel [data-prijs]')))->toBe(['€943,58', '€2.053,67', '€3.885,32']);
+});
+
 test('changing a price in the packages changes it on the homepage, the services page, its description and the FAQ', function () {
-    wijzigPakketten(['dag' => ['prijs' => '1000']]);
+    wijzigPakketten(['dag' => ['prijs' => '1210']]);
 
     $homepage = documentVoor('/');
     $diensten = documentVoor('/diensten');
@@ -52,7 +62,7 @@ test('changing a price in the packages changes it on the homepage, the services 
 });
 
 test('a price in the draft shows in the edit mode, and only after publishing to visitors', function () {
-    wijzigPakketten(['dag' => ['prijs' => '1000']], publiceren: false);
+    wijzigPakketten(['dag' => ['prijs' => '1210']], publiceren: false);
     $editor = Editor::factory()->withRoles(Role::Admin)->create();
 
     $bezoeker = documentVoor('/diensten');
@@ -67,8 +77,8 @@ test('a price in the draft shows in the edit mode, and only after publishing to 
         ->and(tekstenVan($bewerkmodus->querySelectorAll('[data-prijs-incl="dag"]')))->toBe(['€1.210', '€1.210', '€1.210']);
 });
 
-test('a price that is no whole amount leaves out the price, but not the page', function () {
-    wijzigPakketten(['partial' => ['prijs' => 'op aanvraag']]);
+test('a package without a price leaves out the price, but not the page', function () {
+    packageWithoutPrice(Dienst::Partial);
 
     $homepage = documentVoor('/');
     $diensten = documentVoor('/diensten');

@@ -97,7 +97,7 @@ final class Aanbod
                 dienst: $dienst,
                 soort: (string) ($item['soort'] ?? ''),
                 titel: (string) ($item['titel'] ?? ''),
-                prijs: Prijs::uitTekst(is_string($item['prijs'] ?? null) ? $item['prijs'] : null),
+                prijs: Prijs::fromMoney(is_array($item['prijs'] ?? null) ? $item['prijs'] : null),
             );
         }
 
