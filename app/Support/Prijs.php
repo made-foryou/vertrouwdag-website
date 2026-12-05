@@ -3,69 +3,52 @@
 namespace App\Support;
 
 /**
- * De vanaf-prijs van een dienst, in hele euro's exclusief btw.
+ * De vanaf-prijs van een dienst, inclusief btw.
  *
- * Rekent het bedrag inclusief btw uit en schrijft beide bedragen in de
+ * Rekent het bedrag exclusief btw terug en schrijft beide bedragen in de
  * notatie van het ontwerp: het euroteken zonder spatie, een punt voor de
- * duizendtallen en alleen centen als het geen heel bedrag is (€850,
- * €1.028,50, €4.235).
+ * duizendtallen en alleen centen als het geen heel bedrag is (€1.028,50,
+ * €850, €847,11).
  *
- * Romy typt de prijs in het CMS, in de strook pakketten op /diensten
- * (App\Support\Aanbod). Het package kent nog geen veld voor een getal,
- * dus de prijs is tekst en uitTekst() leest hem.
+ * Romy typt de prijs inclusief btw in het CMS, in het veld Money van de
+ * strook pakketten op /diensten (App\Support\Aanbod). Haar klanten zijn
+ * vooral particulieren, dus het bedrag inclusief btw is het bedrag dat
+ * ze kiest; het bedrag exclusief btw volgt eruit.
  */
 final readonly class Prijs
 {
     public function __construct(
-        public int $exclBtw,
+        public int $centsInclVat,
         public int $btwPercentage,
     ) {}
 
     /**
-     * De prijs uit de tekst van een redacteur, met het btw-percentage uit
-     * config/vertrouwdag.php. Null als de tekst geen heel bedrag is.
+     * The price from the amount of a Money field, with the vat percentage from config/vertrouwdag.php. Null without an
+     * amount.
+     *
+     * @param  array{cents: int, currency: string}|null  $money
      */
-    public static function uitTekst(?string $tekst): ?self
+    public static function fromMoney(?array $money): ?self
     {
-        $euros = self::eurosUitTekst($tekst);
-
-        return $euros === null ? null : new self($euros, (int) config('vertrouwdag.btw_percentage'));
-    }
-
-    /**
-     * Een heel bedrag in euro's zoals een redacteur het typt: 850, 1.850,
-     * € 1850, 1850,- of 1.850,00. Null bij lege tekst, centen, nul of iets
-     * anders dan een bedrag.
-     */
-    public static function eurosUitTekst(?string $tekst): ?int
-    {
-        $bedrag = preg_replace(['/\s+/u', '/^€/u', '/,(?:-|00)$/'], '', (string) $tekst);
-
-        if (! is_string($bedrag) || preg_match('/^(?:\d{1,3}(?:\.\d{3}){1,2}|\d{1,7})$/', $bedrag) !== 1) {
-            return null;
-        }
-
-        $euros = (int) str_replace('.', '', $bedrag);
-
-        return $euros > 0 ? $euros : null;
-    }
-
-    public function exclBtw(): string
-    {
-        return self::formatteer($this->exclBtw * 100);
+        return $money === null ? null : new self($money['cents'], (int) config('vertrouwdag.btw_percentage'));
     }
 
     public function inclBtw(): string
     {
-        return self::formatteer($this->inclBtwInCenten());
+        return self::formatteer($this->centsInclVat);
+    }
+
+    public function exclBtw(): string
+    {
+        return self::formatteer($this->centsExclVat());
     }
 
     /**
-     * Met hele euro's en een heel percentage is dit exact, zonder afronden.
+     * Rounded to the nearest cent: an amount Romy chose including vat seldom leaves a whole amount without it.
      */
-    public function inclBtwInCenten(): int
+    private function centsExclVat(): int
     {
-        return $this->exclBtw * (100 + $this->btwPercentage);
+        return (int) round($this->centsInclVat * 100 / (100 + $this->btwPercentage));
     }
 
     private static function formatteer(int $centen): string

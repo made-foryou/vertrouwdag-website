@@ -25,9 +25,9 @@ return [
     | Btw
     |--------------------------------------------------------------------------
     |
-    | Romy zet de vanaf-prijzen exclusief btw in het CMS, in de strook
-    | pakketten op /diensten (#17). De site rekent zelf het bedrag
-    | inclusief btw uit met dit percentage.
+    | Romy zet de vanaf-prijzen inclusief btw in het CMS, in de strook
+    | pakketten op /diensten (#17). De site rekent met dit percentage het
+    | bedrag exclusief btw terug, en de veelgestelde vragen noemen het percentage.
     |
     */
 

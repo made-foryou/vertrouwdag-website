@@ -1,6 +1,7 @@
 <?php
 
 use App\Cms\Strips\Faq;
+use App\Support\Dienst;
 use Database\Seeders\PaginasSeeder;
 use Database\Seeders\VeelgesteldeVragenpaginaSeeder;
 use Dom\Element;
@@ -120,7 +121,7 @@ describe('the seeded FAQ page', function () {
 
         $document = documentVoor('/veelgestelde-vragen');
         $vraag = kostenvraagOp($document);
-        $verwacht = 'De Dag in handen (dagcoördinatie) begint bij €926,50, Hand in hand (gedeeltelijke planning) bij €2.016,50 en Helemaal in handen (full service) bij €3.815, steeds inclusief 9% btw. Na de kennismaking krijgen jullie een voorstel met een vaste prijs. Bekijk wat er in elk pakket zit.';
+        $verwacht = 'De Dag in handen (dagcoördinatie) begint bij €1.028,50, Hand in hand (gedeeltelijke planning) bij €2.238,50 en Helemaal in handen (full service) bij €4.235, steeds inclusief 9% btw. Na de kennismaking krijgen jullie een voorstel met een vaste prijs. Bekijk wat er in elk pakket zit.';
 
         expect(zichtbareVragen($document)[1]['text'])->toBe($verwacht)
             ->and(attributenVan($vraag?->querySelectorAll('summary + p [data-prijs-incl]'), 'data-prijs-incl'))->toBe(['dag', 'partial', 'full'])
@@ -136,7 +137,7 @@ describe('the seeded FAQ page', function () {
     });
 
     test('leaves out the sentence with the prices when a package has no price', function () {
-        wijzigPakketten(['partial' => ['prijs' => 'op aanvraag']]);
+        packageWithoutPrice(Dienst::Partial);
 
         $document = documentVoor('/veelgestelde-vragen');
 
@@ -160,7 +161,7 @@ describe('the seeded FAQ page', function () {
             ->and(platteTekst($strook?->querySelector('[data-cms-items="vragen_2"] summary')))->toBe('Betalen we een aanbetaling?')
             ->and($zichtbaar[11] ?? null)->toBe([
                 'name' => 'Betalen we een aanbetaling?',
-                'text' => 'De Dag in handen (dagcoördinatie) begint bij €926,50, Hand in hand (gedeeltelijke planning) bij €2.016,50 en Helemaal in handen (full service) bij €3.815, steeds inclusief 9% btw. Ja, een kwart bij de bevestiging.',
+                'text' => 'De Dag in handen (dagcoördinatie) begint bij €1.028,50, Hand in hand (gedeeltelijke planning) bij €2.238,50 en Helemaal in handen (full service) bij €4.235, steeds inclusief 9% btw. Ja, een kwart bij de bevestiging.',
             ])
             ->and(array_map(fn (array $vraag): array => ['name' => $vraag['name'], 'text' => $vraag['acceptedAnswer']['text']], faqSchemaVan($document)['mainEntity']))
             ->toBe($zichtbaar);

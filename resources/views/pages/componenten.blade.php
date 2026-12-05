@@ -8,7 +8,7 @@
 --}}
 @use('App\Support\Prijs')
 @php
-    $prijzen = ['dag' => Prijs::uitTekst('850'), 'partial' => Prijs::uitTekst('1850'), 'full' => Prijs::uitTekst('3500')];
+    $prijzen = ['dag' => Prijs::fromMoney(['cents' => 102850, 'currency' => 'EUR']), 'partial' => Prijs::fromMoney(['cents' => 223850, 'currency' => 'EUR']), 'full' => Prijs::fromMoney(['cents' => 423500, 'currency' => 'EUR'])];
 @endphp
 <x-layouts::site
     title="Componenten | vertrouwdag"

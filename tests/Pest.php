@@ -1,5 +1,7 @@
 <?php
 
+use App\Support\Aanbod;
+use App\Support\Dienst;
 use App\Support\Strip;
 use Dom\Element;
 use Dom\HTMLDocument;
@@ -191,6 +193,21 @@ function wijzigPakketten(array $wijzigingen, bool $publiceren = true): void
     wijzigStrook('/diensten', 'pakketten', fn (array $waarden): array => [
         'diensten' => array_map(fn (array $item): array => [...$item, ...($wijzigingen[$item['dienst']] ?? [])], $waarden['diensten']),
     ], $publiceren);
+}
+
+/**
+ * Takes the price of a package away in the published strip pakketten on /diensten, as the migration to prices
+ * including vat left a price it could not read. An editor cannot do this: the price is a required amount.
+ */
+function packageWithoutPrice(Dienst $service): void
+{
+    $page = Page::query()->atPath(PagePath::fromString(Aanbod::ADRES))->sole();
+    $withoutPrice = fn (array $package): array => $package['dienst'] === $service->value ? [...$package, 'prijs' => null] : $package;
+
+    $page->strips = array_map(fn (array $strip): array => $strip['type'] === 'pakketten'
+        ? [...$strip, 'values' => [...$strip['values'], 'diensten' => array_map($withoutPrice, $strip['values']['diensten'])]]
+        : $strip, $page->strips);
+    $page->save();
 }
 
 /**

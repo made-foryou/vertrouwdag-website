@@ -174,10 +174,10 @@ test('the features of a package are its lines without the empty ones', function 
         ->and(tekstenVan($document->querySelectorAll('.tf-m .folder ul.hl li')))->toBe(['Draaiboek', 'Afstemming met leveranciers']);
 });
 
-test('a package shows the price it was given in whole euros, and no price line when it cannot be read', function () {
+test('a package shows the price it was given including vat, and no price line without one', function () {
     $diensten = [
-        ['id' => null, 'dienst' => 'dag', 'soort' => 'Dagcoördinatie', 'titel' => 'De Dag in handen', 'omschrijving' => '<p>Voor stellen.</p>', 'kenmerken' => '', 'bijschrift' => null, 'prijs' => '€ 1.000'],
-        ['id' => null, 'dienst' => 'partial', 'soort' => 'Gedeeltelijke planning', 'titel' => 'Hand in hand', 'omschrijving' => '<p>Voor stellen.</p>', 'kenmerken' => '', 'bijschrift' => null, 'prijs' => 'op aanvraag'],
+        ['id' => null, 'dienst' => 'dag', 'soort' => 'Dagcoördinatie', 'titel' => 'De Dag in handen', 'omschrijving' => '<p>Voor stellen.</p>', 'kenmerken' => '', 'bijschrift' => null, 'prijs' => ['cents' => 121000, 'currency' => 'EUR']],
+        ['id' => null, 'dienst' => 'partial', 'soort' => 'Gedeeltelijke planning', 'titel' => 'Hand in hand', 'omschrijving' => '<p>Voor stellen.</p>', 'kenmerken' => '', 'bijschrift' => null, 'prijs' => null],
     ];
 
     $document = renderStrip('pakketten', ['kop' => kop('Welke map?'), 'diensten' => $diensten]);
@@ -192,7 +192,7 @@ test('the comparison has a column per package, with its title and price, and an 
     $values = [
         'kop' => kop('Wat zit *waarin?*'),
         'pakketten' => [
-            new Pakket(Dienst::Full, 'Full service', 'Alles in handen', new Prijs(3000, 21)),
+            new Pakket(Dienst::Full, 'Full service', 'Alles in handen', new Prijs(363000, 21)),
             new Pakket(Dienst::Dag, 'Dagcoördinatie', 'De Dag in handen', null),
         ],
         'onderdelen' => [['id' => null, 'onderdeel' => 'Budgetoverzicht', 'dag' => 'nee', 'partial' => 'ja', 'full' => 'ja']],
@@ -220,7 +220,7 @@ test('the comparison has no table without packages', function () {
 test('the comparison rejects an answer other than yes, no or partly and names the row', function () {
     $values = [
         'kop' => kop('Wat zit *waarin?*'),
-        'pakketten' => [new Pakket(Dienst::Dag, 'Dagcoördinatie', 'De Dag in handen', new Prijs(850, 21))],
+        'pakketten' => [new Pakket(Dienst::Dag, 'Dagcoördinatie', 'De Dag in handen', new Prijs(102850, 21))],
         'onderdelen' => [['id' => null, 'onderdeel' => 'Budgetoverzicht', 'dag' => 'misschien']],
     ];
 
