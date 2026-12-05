@@ -224,6 +224,10 @@ a{color:var(--aubergine)}a:hover{color:var(--groen)}
 .band--aub{background:var(--aubergine);color:var(--cream);--kop:var(--cream);--kop-accent:var(--lila)}
 .sec{padding-top:var(--sec);padding-bottom:var(--sec)}
 .sec-top{padding-top:var(--sec)}
+/* A strip with .sec-top leaves the space below it to the strip after it, as in the design. As the last strip of a
+   page there is none, so it takes that space itself and does not stick to the footer. */
+:is(main,main > article) > .sec-top:last-child,
+:is(main,main > article) > :last-child > .sec-top{padding-bottom:var(--sec)}
 .sec-head{display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center}
 
 /* Hero (home + diensten) */
