@@ -167,35 +167,18 @@ return [
     | Navigatie
     |--------------------------------------------------------------------------
     |
-    | Het hoofdmenu komt uit de paginaboom van het CMS (#19, zie
-    | App\Support\Menulink). De knop naar de kennismaking en de
-    | footerlinks staan hier, tot het package globale inhoud heeft
-    | (besluit 5 in #13). Per link het pad met het label. Een pagina uit
-    | het CMS heeft geen routenaam, daarom zijn het paden.
+    | Het hoofdmenu komt uit de paginaboom van het CMS (#19), de footerlinks
+    | uit twee eigen menu's van het CMS (App\Cms\FooterMenu); zie
+    | App\Support\Menulink. De knop naar de kennismaking staat hier, tot
+    | het package globale inhoud heeft (besluit 5 in #13): het pad met het
+    | label. Een pagina uit het CMS heeft geen routenaam, daarom is het een
+    | pad.
     |
     */
 
     'cta' => [
         'pad' => '/kennismaken',
         'label' => 'Plan een kennismaking',
-    ],
-
-    'footer' => [
-        'paginas' => [
-            '/diensten' => 'Diensten',
-            '/werkwijze' => 'Werkwijze',
-            '/over-mij' => 'Over mij',
-            '/leveranciers' => 'Leveranciers',
-            '/blog' => 'Blog',
-            '/veelgestelde-vragen' => 'Veelgestelde vragen',
-            '/checklist' => 'Gratis checklist',
-            '/kennismaken' => 'Plan een kennismaking',
-        ],
-        'juridisch' => [
-            '/privacyverklaring' => 'Privacyverklaring',
-            '/cookiebeleid' => 'Cookiebeleid',
-            '/algemene-voorwaarden' => 'Algemene voorwaarden',
-        ],
     ],
 
 ];
