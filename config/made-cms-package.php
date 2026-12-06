@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Cms\FooterMenu;
 use App\Cms\StripCategory;
 
 return [
@@ -134,6 +135,25 @@ return [
         'stale_draft_days' => 5,
         'keep_versions' => 20,
     ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Menus
+    |--------------------------------------------------------------------------
+    |
+    | Every site has a main menu: it follows the tree of the pages, with the
+    | pages under a page as its submenu. List the other menus of the site here,
+    | a name per key, such as 'footer' => 'Footermenu'. Each holds pages in an
+    | order of its own, one level deep, which editors set on the pages screen.
+    | A key is lowercase letters, digits and dashes; main is the main menu.
+    | The site reads a menu with ListMenuPages::run('footer').
+    |
+    | The site has the two columns of links in the footer as menus. It keeps
+    | them in App\Cms\FooterMenu.
+    |
+    */
+
+    'menus' => FooterMenu::names(),
 
     /*
     |--------------------------------------------------------------------------

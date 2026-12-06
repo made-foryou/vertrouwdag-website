@@ -1,5 +1,6 @@
 <?php
 
+use App\Cms\FooterMenu;
 use Database\Seeders\HomepaginaSeeder;
 use Database\Seeders\PaginasSeeder;
 use Dom\Element;
@@ -8,6 +9,7 @@ use Dom\Node;
 use Made\CmsPackage\Content\Actions\CreatePage;
 use Made\CmsPackage\Content\Actions\DeletePage;
 use Made\CmsPackage\Content\Actions\MovePage;
+use Made\CmsPackage\Content\Actions\PutPageInMenu;
 use Made\CmsPackage\Content\Actions\UpdatePage;
 use Made\CmsPackage\Content\Data\NewPage;
 use Made\CmsPackage\Content\Data\PageChanges;
@@ -317,28 +319,33 @@ test('the footer and the floating button take the contact details from the confi
         ->and($instagram->getAttribute('rel'))->toBe('noopener');
 });
 
-test('the footer links to the configured pages and legal pages and opens the cookie settings', function () {
+test('the footer links to the pages of its two menus in their order, by their titles, and opens the cookie settings', function () {
+    $this->seed(PaginasSeeder::class);
+    foreach (['/kennismaken', '/diensten', '/veelgestelde-vragen'] as $path) {
+        PutPageInMenu::run(Page::query()->atPath(PagePath::fromString($path))->sole(), FooterMenu::Pages->value);
+    }
+    PutPageInMenu::run(Page::query()->atPath(PagePath::fromString('/cookiebeleid'))->sole(), FooterMenu::Legal->value);
+
+    $document = documentVoor('/');
+    $pageLinks = $document->querySelectorAll('.site-footer nav[aria-label="Footer"] a');
+    $legalLinks = $document->querySelectorAll('.site-footer nav[aria-label="Goed om te weten"] a');
+    $cookieButton = $document->querySelector('.site-footer button[data-cookie-open]');
+
+    expect(attributenVan($pageLinks, 'href'))->toBe([url('/kennismaken'), url('/diensten'), url('/veelgestelde-vragen')])
+        ->and(tekstenVan($pageLinks))->toBe(['Kennismaken', 'Diensten', 'Veelgestelde vragen'])
+        ->and(attributenVan($legalLinks, 'href'))->toBe([url('/cookiebeleid')])
+        ->and(tekstenVan($legalLinks))->toBe(['Cookiebeleid'])
+        ->and($cookieButton?->getAttribute('type'))->toBe('button');
+});
+
+test('the footer leaves out its column of pages while that menu is empty, but keeps the cookie settings', function () {
     $this->seed(HomepaginaSeeder::class);
 
     $document = documentVoor('/');
-    $footer = config('vertrouwdag.footer');
 
-    $pageLinks = $document->querySelectorAll('.site-footer nav a');
-
-    expect(attributenVan($pageLinks, 'href'))->toBe(array_map(fn (string $pad): string => url($pad), array_keys($footer['paginas'])))
-        ->and(tekstenVan($pageLinks))->toBe(array_values($footer['paginas']));
-
-    foreach ($footer['juridisch'] as $pad => $label) {
-        $link = $document->querySelector('.site-footer a[href="'.url($pad).'"]');
-
-        expect($link)->not->toBeNull()
-            ->and(trim($link->textContent))->toBe($label);
-    }
-
-    $cookieButton = $document->querySelector('.site-footer button[data-cookie-open]');
-
-    expect($cookieButton)->not->toBeNull()
-        ->and($cookieButton->getAttribute('type'))->toBe('button');
+    expect($document->querySelector('.site-footer nav[aria-label="Footer"]'))->toBeNull()
+        ->and($document->querySelectorAll('.site-footer nav[aria-label="Goed om te weten"] a'))->toHaveCount(0)
+        ->and($document->querySelector('.site-footer button[data-cookie-open]'))->not->toBeNull();
 });
 
 test('the footer shows no chamber of commerce line while the number is empty', function () {

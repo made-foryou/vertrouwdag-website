@@ -2,20 +2,22 @@
 
 namespace App\Support;
 
+use App\Cms\FooterMenu;
 use Illuminate\Http\Request;
 use Made\CmsPackage\Content\Actions\ListMenuPages;
 use Made\CmsPackage\Content\Data\PageNode;
 use Made\CmsPackage\Content\Data\PagePath;
 
 /**
- * Een link in het hoofdmenu van de header, ook in het mobiele menu. Het
- * menu komt uit de paginaboom van het CMS (#19): Romy zet een pagina in of
- * uit het menu en bepaalt de volgorde in het pagina's-scherm. Het label is
- * de titel van de pagina.
+ * Een link in een menu: het hoofdmenu van de header, ook in het mobiele
+ * menu, of een van de twee menu's van de footer. Het hoofdmenu komt uit de
+ * paginaboom van het CMS (#19), de footer uit twee eigen menu's van het
+ * CMS (App\Cms\FooterMenu). Romy zet een pagina in of uit een menu en
+ * bepaalt de volgorde in het pagina's-scherm. Het label is de titel van de
+ * pagina.
  *
- * De knop naar de kennismaking en de footerlinks staan in
- * config/vertrouwdag.php, tot het package globale inhoud heeft (besluit 5
- * in #13).
+ * De knop naar de kennismaking staat in config/vertrouwdag.php, tot het
+ * package globale inhoud heeft (besluit 5 in #13).
  */
 final readonly class Menulink
 {
@@ -42,6 +44,16 @@ final readonly class Menulink
     public static function hoofdmenu(): array
     {
         return self::linksTo(ListMenuPages::run()->roots, withSubmenus: true);
+    }
+
+    /**
+     * The published pages in a menu of the footer, in the order of the pages screen. A footer menu has no submenu.
+     *
+     * @return list<self>
+     */
+    public static function footer(FooterMenu $menu): array
+    {
+        return self::linksTo(ListMenuPages::run($menu->value)->roots, withSubmenus: false);
     }
 
     /**
